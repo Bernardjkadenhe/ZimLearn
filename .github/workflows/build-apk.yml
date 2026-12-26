@@ -1,0 +1,53 @@
+name: Build ZimLearn HBC Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter_app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Sync web assets and generate Android platform files
+        run: |
+          mkdir -p assets/web
+          cp -r ../web/* assets/web/
+          cp lib/main.dart /tmp/main.dart.bak
+          cp pubspec.yaml /tmp/pubspec.yaml.bak
+          cp analysis_options.yaml /tmp/analysis_options.yaml.bak
+          flutter create --org zw.edu.zimlearn --project-name zimlearn_hbc --platforms=android .
+          cp /tmp/main.dart.bak lib/main.dart
+          cp /tmp/pubspec.yaml.bak pubspec.yaml
+          cp /tmp/analysis_options.yaml.bak analysis_options.yaml
+          flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload downloadable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zimlearn-hbc-release-apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30

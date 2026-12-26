@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="description" content="Offline-ready Zimbabwe MoPSE Heritage-Based Curriculum (2024–2030) Junior School (Grades 3–7) learning app for Teachers, Students, and Parents." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ZimLearn HBC" />
+  <title>ZimLearn HBC — Junior School (Grades 3–7)</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #0F5132;
+      --primary-hover: #0B3B24;
+      --primary-soft: #E6F2EC;
+      --primary-mid: #198754;
+      --gold: #D4A017;
+      --gold-bright: #F5C542;
+      --gold-soft: #FDF6E0;
+      --crimson: #B42318;
+      --crimson-soft: #FEE4E2;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --purple: #6D28D9;
+      --purple-soft: #F5F3FF;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --orange: #C2410C;
+      --orange-soft: #FFF7ED;
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAF9;
+      --border: #DCE4DF;
+      --border-strong: #C3D0C8;
+      --text: #102018;
+      --text-muted: #52665C;
+      --text-subtle: #6E8278;
+      --radius-sm: 10px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(15, 81, 50, 0.06), 0 1px 2px rgba(15, 81, 50, 0.04);
+      --shadow: 0 6px 20px rgba(15, 81, 50, 0.08);
+      --shadow-lg: 0 20px 50px rgba(11, 59, 36, 0.16);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* Flag stripe bar */
+    .zim-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, #0F5132 0 20%, #D4A017 20% 38%, #B42318 38% 54%, #111827 54% 62%, #B42318 62% 76%, #D4A017 76% 88%, #0F5132 88% 100%);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid transparent;
+      font-size: 13.5px; font-weight: 600; transition: all .15s ease; white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-gold { background: var(--gold-bright); color: #1B1502; }
+    .btn-gold:hover { background: #E9B92D; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: none; }
+    .btn-ghost:hover { background: var(--primary-soft); color: var(--primary); }
+    .btn-danger { background: var(--crimson-soft); color: var(--crimson); border-color: #FECDCA; }
+    .btn-danger:hover { background: #FECDD3; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
+    .btn-block { width: 100%; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .badge-green { background: var(--primary-soft); color: var(--primary); }
+    .badge-gold { background: var(--gold-soft); color: #8A6500; border: 1px solid #F0D98C; }
+    .badge-red { background: var(--crimson-soft); color: var(--crimson); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-orange { background: var(--orange-soft); color: var(--orange); }
+    .badge-gray { background: #EEF2F0; color: var(--text-muted); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px;
+    }
+    .card-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text); }
+    .card-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: var(--surface); font-size: 13.5px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+
+    /* Auth View */
+    #auth-view {
+      min-height: 100vh; display: flex; flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(212, 160, 23, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(15, 81, 50, 0.14), transparent 40%),
+        var(--bg);
+    }
+    .auth-shell {
+      flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 18px 40px;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 860px) { .auth-shell { grid-template-columns: 1fr; padding-top: 18px; } }
+    .auth-hero { padding: 12px 6px; }
+    .auth-brand { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+    .auth-logo {
+      width: 56px; height: 56px; border-radius: 16px; background: var(--primary);
+      display: grid; place-items: center; box-shadow: var(--shadow); overflow: hidden; flex-shrink: 0;
+    }
+    .auth-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-hero h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: #0B3B24; }
+    .auth-hero p { margin: 0 0 18px; color: var(--text-muted); font-size: 14.5px; }
+    .auth-highlights { display: grid; gap: 10px; margin-top: 16px; }
+    .auth-hl {
+      display: flex; gap: 11px; align-items: flex-start;
+      background: rgba(255,255,255,0.78); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 13px;
+    }
+    .auth-hl-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--primary-soft);
+      color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+    .auth-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px;
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .auth-tab {
+      border: none; background: transparent; padding: 8px 6px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .auth-tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    @media (max-width: 480px) { .demo-grid { grid-template-columns: 1fr; } }
+    .demo-chip {
+      text-align: left; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; transition: all .15s;
+    }
+    .demo-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .demo-chip strong { display: block; font-size: 12px; color: var(--text); }
+    .demo-chip span { font-size: 11px; color: var(--text-muted); }
+    .role-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .role-card {
+      border: 1.5px solid var(--border); border-radius: 11px; padding: 9px 6px;
+      text-align: center; background: var(--surface); font-size: 12px; font-weight: 700;
+    }
+    .role-card.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .role-card small { display: block; font-weight: 500; font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .strength-bar { height: 5px; border-radius: 99px; background: #E5EAE7; overflow: hidden; margin-top: 5px; }
+    .strength-fill { height: 100%; width: 0%; transition: width .2s, background .2s; }
+    .alert {
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px;
+      border: 1px solid transparent; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .alert-error { background: var(--crimson-soft); border-color: #FECDCA; color: var(--crimson); }
+    .alert-success { background: var(--primary-soft); border-color: #B7E0CC; color: var(--primary); }
+    .alert-warn { background: var(--gold-soft); border-color: #F0D98C; color: #7C5B00; }
+    .alert-info { background: var(--blue-soft); border-color: #BFDBFE; color: #1E40AF; }
+
+    /* App Shell & Optional 390px Mobile Frame */
+    #app-outer { min-height: 100vh; display: flex; flex-direction: column; }
+    #app-outer.mobile-frame {
+      background: #1A2620; padding: 18px 12px 30px; align-items: center;
+    }
+    #app-frame {
+      width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); transition: width .25s ease, border-radius .25s ease;
+    }
+    #app-outer.mobile-frame #app-frame {
+      width: 390px; max-width: 100%; min-height: 780px; max-height: 92vh;
+      border-radius: 34px; overflow: hidden; border: 9px solid #0E1713;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    #app-outer.mobile-frame #app-scroll { overflow-y: auto; flex: 1; }
+    #app-outer.mobile-frame .hide-in-mobile-frame { display: none !important; }
+    #app-outer.mobile-frame .grid-4,
+    #app-outer.mobile-frame .grid-3,
+    #app-outer.mobile-frame .grid-2 { grid-template-columns: 1fr !important; }
+    #app-outer.mobile-frame .nav-wrap { gap: 4px; padding: 8px 10px; }
+    #app-outer.mobile-frame .topbar-inner { padding: 10px 12px; gap: 8px; }
+    #app-outer.mobile-frame .main-content { padding: 12px; }
+    #app-outer.mobile-frame .brand-sub { display: none; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 40;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 11px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; background: #fff; flex-shrink: 0; }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: rgba(255,255,255,0.8); }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-pill {
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    }
+    .top-pill option { color: var(--text); background: var(--surface); }
+    .top-btn {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.24); }
+    .top-btn-gold { background: var(--gold-bright); color: #1B1502; border-color: transparent; }
+    .top-btn-gold:hover { background: #E9B92D; }
+
+    /* Sub-nav Tabs */
+    .navbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 62px; z-index: 30;
+    }
+    .nav-wrap {
+      max-width: 1280px; margin: 0 auto; padding: 8px 18px;
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .nav-tab {
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 700; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+    }
+    .nav-tab:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-tab.active { background: var(--primary); color: #fff; }
+
+    /* Main Content */
+    .main-content { max-width: 1280px; width: 100%; margin: 0 auto; padding: 18px; flex: 1; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi-note { font-size: 12px; color: var(--text-subtle); }
+
+    /* Subject Color Chips */
+    .sub-sci { --sc: #0F766E; --sb: #F0FDFA; --sbd: #99F6E4; }
+    .sub-ind { --sc: #9A3412; --sb: #FFF7ED; --sbd: #FED7AA; }
+    .sub-eng { --sc: #1D4ED8; --sb: #EFF6FF; --sbd: #BFDBFE; }
+    .sub-mat { --sc: #6D28D9; --sb: #F5F3FF; --sbd: #DDD6FE; }
+    .sub-soc { --sc: #A16207; --sb: #FEFCE8; --sbd: #FDE68A; }
+    .sub-pea { --sc: #B42318; --sb: #FEF3F2; --sbd: #FECACA; }
+
+    /* Timetable Grid */
+    .tt-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table.tt { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 12px; }
+    table.tt th, table.tt td { border: 1px solid var(--border); padding: 6px; vertical-align: top; }
+    table.tt thead th {
+      background: #F0F5F2; color: var(--primary); font-weight: 800;
+      text-align: left; padding: 9px 8px; position: sticky; top: 0;
+    }
+    table.tt td.time-col { width: 92px; font-weight: 700; color: var(--text-muted); background: var(--surface-alt); white-space: nowrap; }
+    tr.break-row td {
+      background: #FBF8EE; color: #7C5B00; font-weight: 700; text-align: center;
+      font-size: 11.5px; letter-spacing: 0.03em; padding: 5px;
+    }
+    .lesson-cell {
+      width: 100%; text-align: left; border: 1px solid var(--sbd); background: var(--sb);
+      color: var(--text); border-radius: 8px; padding: 6px 7px; transition: transform .1s, box-shadow .1s;
+      display: block;
+    }
+    .lesson-cell:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .lesson-cell .lc-sub { font-weight: 800; font-size: 11px; color: var(--sc); display: flex; justify-content: space-between; gap: 4px; }
+    .lesson-cell .lc-topic { font-size: 11px; color: var(--text); margin-top: 2px; line-height: 1.28; }
+    .holiday-cell {
+      background: repeating-linear-gradient(135deg, #FEE4E2, #FEE4E2 8px, #FFF1F0 8px, #FFF1F0 16px);
+      color: var(--crimson); font-weight: 800; text-align: center; font-size: 11px; vertical-align: middle !important;
+    }
+
+    /* Progress Bar */
+    .prog-track { height: 8px; border-radius: 99px; background: #E7EDE9; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width .25s ease; }
+
+    /* Scheme & Standard Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.data th, table.data td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    table.data thead th { background: #F0F5F2; color: var(--primary); font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    table.data tr:last-child td { border-bottom: none; }
+    .cell-edit {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      padding: 4px 6px; border-radius: 6px; resize: vertical; min-height: 44px; font-size: 12.5px;
+    }
+    .cell-edit:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+    .cell-edit:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 2px rgba(15,81,50,0.1); }
+
+    /* 3D Flip Cue Cards */
+    .cue-stage { perspective: 1200px; max-width: 560px; margin: 12px auto; }
+    .cue-card {
+      position: relative; width: 100%; min-height: 230px; cursor: pointer;
+      transform-style: preserve-3d; transition: transform .55s cubic-bezier(.22, .61, .36, 1);
+    }
+    .cue-card.flipped { transform: rotateY(180deg); }
+    .cue-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .cue-front { background: linear-gradient(145deg, #0F5132, #146C43); color: #fff; }
+    .cue-back { background: linear-gradient(145deg, #FFFDF5, #FDF4D3); color: var(--text); transform: rotateY(180deg); border-color: #EED484; }
+    .cue-q { font-size: 19px; font-weight: 800; line-height: 1.35; text-align: center; margin: auto 0; }
+    .cue-a { font-size: 15.5px; font-weight: 600; line-height: 1.48; text-align: center; margin: auto 0; }
+
+    /* Chat UI */
+    .chat-box {
+      display: flex; flex-direction: column; height: 470px;
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface);
+    }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-alt); }
+    .msg { max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.48; white-space: pre-wrap; }
+    .msg-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; box-shadow: var(--shadow-sm); }
+    .msg-meta { font-size: 10.5px; opacity: 0.72; margin-top: 5px; }
+    .chat-prompts { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--surface); border-top: 1px solid var(--border); }
+    .chat-input-row { display: flex; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); }
+
+    /* Calendar Grid */
+    .cal-week {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); flex-wrap: wrap;
+    }
+    .cal-week.holiday { border-color: #FECDCA; background: #FFF8F7; }
+    .cal-week.active-wk { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 26, 18, 0.56);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal {
+      background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 580px;
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 22px;
+      border: 1px solid var(--border);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .modal-header h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    /* Toast */
+    #toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 200; display: grid; gap: 8px; }
+    .toast {
+      background: #102018; color: #fff; padding: 10px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); max-width: 340px;
+      border-left: 4px solid var(--gold-bright);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center; padding: 14px 16px; font-size: 11.5px; color: var(--text-subtle);
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+
+    /* Mobile helper */
+    .inline-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mt-1 { margin-top: 6px; } .mt-2 { margin-top: 12px; } .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 6px; } .mb-2 { margin-bottom: 12px; } .mb-3 { margin-bottom: 18px; }
+    .muted { color: var(--text-muted); } .small { font-size: 12px; } .tiny { font-size: 11px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface); font-size: 13px;
+      transition: all .15s; margin-bottom: 7px;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt.correct { border-color: #15803D; background: #DCFCE7; color: #14532D; font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson); }
+
+    /* Mobile Frame Toggle Button visibility */
+    @media (max-width: 600px) { .desktop-only { display: none !important; } }
+
+    /* Print styles (A4 Scheme-Cum-Plan) */
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      body { background: #fff !important; }
+      .topbar, .navbar, .no-print, #toast-container, .app-footer, #auth-view, .modal-backdrop { display: none !important; }
+      #app-outer.mobile-frame { background: #fff !important; padding: 0 !important; }
+      #app-outer.mobile-frame #app-frame { width: 100% !important; max-height: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; }
+      .main-content { max-width: 100% !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #999 !important; }
+      .cell-edit { border: none !important; resize: none !important; min-height: auto !important; padding: 0 !important; }
+      .print-only { display: block !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="hidden">
+    <div class="zim-stripe"></div>
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div class="auth-brand">
+          <div class="auth-logo"><img src="icons/icon-192.png" alt="ZimLearn HBC logo" /></div>
+          <div>
+            <div style="font-size:20px;font-weight:900;color:#0F5132;letter-spacing:-0.01em;">ZimLearn HBC</div>
+            <div style="font-size:12.5px;color:#52665C;font-weight:600;">MoPSE Heritage-Based Curriculum • Grades 3–7</div>
+          </div>
+        </div>
+        <h1>Smart Learning for Zimbabwe Junior Schools</h1>
+        <p>
+          Offline-first, zero-Firebase platform curated strictly from the <strong>MoPSE Heritage-Based Curriculum (2024–2030)</strong> Table 4 allocation (<strong>37.0 hrs/week</strong>) and the <strong>2027 Zimbabwe School Calendar</strong>. Built for Teachers, Students, and Parents / Guardians.
+        </p>
+        <div class="auth-highlights">
+          <div class="auth-hl">
+            <div class="auth-hl-icon">37h</div>
+            <div>
+              <strong>Verified Table 4 Timetable (Mon–Fri)</strong>
+              <div class="small muted">Science &amp; Tech 7h • Indigenous Lang, English, Maths, Social Science &amp; PE/Arts 6h each. Week 7 blocks Mon 22 Feb 2027 (observed Youth Day).</div>
+            </div>
+          </div>
+          <div class="auth-hl">
+            <div class="auth-hl-icon">Ch5</div>
+            <div>
+              <strong>Scheme-Cum-Plan &amp; CA 20% + SA 80%</strong>
+              <div class="small muted">Editable A4-printable scheme, 6-stage 50-mark SBP rubric, 5-pillar Learner Profiling, and 10 Principles checklist.</div>
+            </div>
+          </div>
+          <div class="auth-hl">
+            <div class="auth-hl-icon">AI</div>
+            <div>
+              <strong>100% Offline Study Hub &amp; AI Co-Pilot</strong>
+              <div class="small muted">Bilingual IsiNdebele/ChiShona notes, ZIMSEC-style sample Qs, 3D flip cue cards, instant quizzes &amp; live cross-tab sync.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="signin" onclick="switchAuthTab('signin')">Sign In</button>
+          <button class="auth-tab" data-auth-tab="signup" onclick="switchAuthTab('signup')">Create Account</button>
+          <button class="auth-tab" data-auth-tab="reset" onclick="switchAuthTab('reset')">Reset Password</button>
+        </div>
+
+        <div id="auth-alert" class="hidden"></div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" onsubmit="handleSignIn(event)">
+          <div class="field">
+            <label for="si-email">Email Address</label>
+            <input id="si-email" class="input" type="email" required placeholder="teacher.g5@zimlearn.local" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="si-password">Password</label>
+            <input id="si-password" class="input" type="password" required placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <div class="space-between mb-2">
+            <label class="inline-row small muted" style="cursor:pointer;">
+              <input id="si-remember" type="checkbox" checked /> Remember me on this device
+            </label>
+            <button type="button" class="btn-ghost btn-xs" onclick="switchAuthTab('reset')">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In Offline</button>
+
+          <div class="mt-3">
+            <div class="tiny muted" style="font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">1-Click Demo Accounts (Pre-Seeded)</div>
+            <div class="demo-grid">
+              <button type="button" class="demo-chip" onclick="quickFillDemo('teacher.g5@zimlearn.local','ZimTeach#2027!')">
+                <strong>Teacher • Grade 5</strong>
+                <span>teacher.g5@zimlearn.local • KUM-G5A</span>
+              </button>
+              <button type="button" class="demo-chip" onclick="quickFillDemo('teacher.g7@zimlearn.local','ZimExit#2027!')">
+                <strong>Teacher • Grade 7</strong>
+                <span>teacher.g7@zimlearn.local • HRE-G7B</span>
+              </button>
+              <button type="button" class="demo-chip" onclick="quickFillDemo('student.g5@zimlearn.local','ZimPupil#2027!')">
+                <strong>Student • Grade 5</strong>
+                <span>student.g5@zimlearn.local • Nomalanga</span>
+              </button>
+              <button type="button" class="demo-chip" onclick="quickFillDemo('parent.g5@zimlearn.local','ZimParent#2027!')">
+                <strong>Parent • Grade 5</strong>
+                <span>parent.g5@zimlearn.local • Rumbidzai</span>
+              </button>
+            </div>
+            <div class="tiny muted mt-2">
+              Secured locally using salted SHA-256 hashing (Web Crypto + pure-JS fallback). No Firebase or internet required.
+            </div>
+          </div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="form-signup" class="hidden" onsubmit="handleSignUp(event)">
+          <label class="small muted" style="font-weight:700;display:block;margin-bottom:6px;">Select Role</label>
+          <div class="role-cards">
+            <button type="button" class="role-card active" data-role="teacher" onclick="selectSignupRole('teacher')">Teacher<small>Class &amp; Scheme</small></button>
+            <button type="button" class="role-card" data-role="student" onclick="selectSignupRole('student')">Student<small>Study &amp; Quiz</small></button>
+            <button type="button" class="role-card" data-role="parent" onclick="selectSignupRole('parent')">Parent<small>Child Monitor</small></button>
+          </div>
+          <div class="grid grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="su-name">Full Name</label>
+              <input id="su-name" class="input" required placeholder="e.g. Tatenda Moyo" />
+            </div>
+            <div class="field">
+              <label for="su-email">Email</label>
+              <input id="su-email" class="input" type="email" required placeholder="name@school.local" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="su-password">Password</label>
+            <input id="su-password" class="input" type="password" required minlength="6" placeholder="Min 6 characters" oninput="updatePwStrength(this.value)" />
+            <div class="strength-bar"><div id="pw-strength-fill" class="strength-fill"></div></div>
+            <div id="pw-strength-label" class="tiny muted mt-1">Strength: enter a password</div>
+          </div>
+          <div class="grid grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="su-province">Province (Zimbabwe)</label>
+              <select id="su-province" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="su-language">Indigenous Language (Art. 6)</label>
+              <select id="su-language" class="select"></select>
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="su-grade">Grade (Junior School)</label>
+              <select id="su-grade" class="select">
+                <option value="3">Grade 3</option>
+                <option value="4">Grade 4</option>
+                <option value="5" selected>Grade 5 (District Checkpoint)</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7 (ZIMSEC Exit)</option>
+              </select>
+            </div>
+            <div class="field" id="su-school-wrap">
+              <label for="su-school">School Name</label>
+              <input id="su-school" class="input" placeholder="e.g. Kumalo Primary" value="Kumalo Primary School" />
+            </div>
+            <div class="field hidden" id="su-code-wrap">
+              <label for="su-classcode">Class Join Code</label>
+              <input id="su-classcode" class="input mono" placeholder="KUM-G5A" value="KUM-G5A" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Offline Account</button>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="form-reset" class="hidden" onsubmit="handleResetPassword(event)">
+          <div class="alert alert-info">
+            Offline reset: verify with your account's <strong>Class Join Code</strong> (e.g. <span class="mono">KUM-G5A</span>) or the demo PIN <span class="mono">2027</span>.
+          </div>
+          <div class="field">
+            <label for="rs-email">Registered Email</label>
+            <input id="rs-email" class="input" type="email" required placeholder="student.g5@zimlearn.local" />
+          </div>
+          <div class="field">
+            <label for="rs-code">Class Join Code or Demo PIN</label>
+            <input id="rs-code" class="input mono" required placeholder="KUM-G5A or 2027" />
+          </div>
+          <div class="field">
+            <label for="rs-newpw">New Password</label>
+            <input id="rs-newpw" class="input" type="password" required minlength="6" placeholder="Min 6 characters" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-outer" class="hidden">
+    <div id="app-frame">
+      <div class="zim-stripe"></div>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <img src="icons/icon-192.png" alt="ZimLearn HBC" />
+            <div>
+              <div class="brand-title">ZimLearn HBC <span id="header-role-badge" class="badge badge-gold" style="margin-left:4px;font-size:10px;vertical-align:middle;">Teacher</span></div>
+              <div class="brand-sub" id="header-subtitle">MoPSE HBC 2024–2030 • 2027 Term 1</div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <select id="ctrl-grade" class="top-pill" title="Active Grade" onchange="changeGrade(this.value)">
+              <option value="3">Grade 3</option>
+              <option value="4">Grade 4</option>
+              <option value="5">Grade 5</option>
+              <option value="6">Grade 6</option>
+              <option value="7">Grade 7</option>
+            </select>
+            <select id="ctrl-lang" class="top-pill" title="Indigenous Language Pack" onchange="changeLang(this.value)">
+              <option value="IsiNdebele">IsiNdebele</option>
+              <option value="ChiShona">ChiShona</option>
+            </select>
+            <button type="button" id="btn-frame-toggle" class="top-btn desktop-only" onclick="toggleMobileFrame()">Mobile 390px</button>
+            <button type="button" class="top-btn" onclick="openSettingsModal()">Settings</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="app-scroll">
+        <nav class="navbar">
+          <div id="nav-tabs" class="nav-wrap"></div>
+        </nav>
+
+        <main id="main-content" class="main-content"></main>
+
+        <footer class="app-footer">
+          <strong>ZimLearn HBC</strong> — Offline Junior School (Grades 3–7) • Curated from MoPSE Heritage-Based Curriculum (2024–2030) &amp; 2027 Zimbabwe School Calendar • Zero Firebase • Salted SHA-256 Local Auth
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="hidden"></div>
+  <!-- TOASTS -->
+  <div id="toast-container"></div>
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       1. CRYPTO UTILITY (Web Crypto SHA-256 + Pure-JS fallback for file://)
+       ===================================================================== */
+    const CryptoUtil = (() => {
+      function sha256Pure(ascii) {
+        const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        let i, j, result = '';
+        const words = [];
+        const asciiBitLength = ascii.length * 8;
+        let hash = sha256Pure.h = sha256Pure.h || [];
+        const k = sha256Pure.k = sha256Pure.k || [];
+        let primeCounter = k.length;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += '\x80';
+        while (ascii.length % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii.length; i++) {
+          j = ascii.charCodeAt(i);
+          if (j >> 8) return '';
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = ((asciiBitLength / maxWord) | 0);
+        words[words.length] = (asciiBitLength);
+        hash = hash.slice(0, 8);
+        for (j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash.slice(0);
+          for (i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.length = 8;
+          }
+          for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? 0 : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      async function sha256(str) {
+        const utf8 = unescape(encodeURIComponent(str));
+        try {
+          if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (_) { /* fallback below */ }
+        return sha256Pure(utf8);
+      }
+
+      function randomSalt(len = 16) {
+        const chars = 'abcdef0123456789';
+        let out = '';
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint8Array(len);
+          window.crypto.getRandomValues(arr);
+          for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+          return out;
+        }
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      async function hashPassword(password, salt) {
+        return sha256(salt + '::zimlearn-hbc::' + password);
+      }
+
+      return { sha256, randomSalt, hashPassword };
+    })();
+
+    /* =====================================================================
+       2. CONSTANTS & OFFICIAL MoPSE HBC 2024–2030 / 2027 CALENDAR DATA
+       ===================================================================== */
+    const STORAGE_KEY = 'zimlearn_hbc_db_v1';
+    const SESSION_KEY = 'zimlearn_hbc_session_v1';
+
+    const PROVINCES = [
+      'Bulawayo', 'Harare', 'Manicaland', 'Mashonaland Central', 'Mashonaland East',
+      'Mashonaland West', 'Masvingo', 'Matabeleland North', 'Matabeleland South', 'Midlands'
+    ];
+
+    const ART6_LANGUAGES = [
+      'IsiNdebele', 'ChiShona', 'English', 'Chewa', 'Chibarwe', 'Kalanga',
+      'Koisan', 'Nambya', 'Ndau', 'Shangani', 'Sign Language', 'Sotho',
+      'Tonga', 'Tswana', 'Venda', 'Xhosa'
+    ];
+
+    const SUBJECTS = [
+      { id: 'sci', name: 'Science & Technology', short: 'Sci & Tech', targetHours: 7.0, targetPeriods: 14, colorClass: 'sub-sci', badge: 'badge-teal' },
+      { id: 'ind', name: 'Indigenous Language', short: 'Indig. Lang', targetHours: 6.0, targetPeriods: 12, colorClass: 'sub-ind', badge: 'badge-orange' },
+      { id: 'eng', name: 'English Language', short: 'English', targetHours: 6.0, targetPeriods: 12, colorClass: 'sub-eng', badge: 'badge-blue' },
+      { id: 'mat', name: 'Mathematics', short: 'Maths', targetHours: 6.0, targetPeriods: 12, colorClass: 'sub-mat', badge: 'badge-purple' },
+      { id: 'soc', name: 'Social Science', short: 'Social Sci', targetHours: 6.0, targetPeriods: 12, colorClass: 'sub-soc', badge: 'badge-gold' },
+      { id: 'pea', name: 'Physical Education & Arts', short: 'PE & Arts', targetHours: 6.0, targetPeriods: 12, colorClass: 'sub-pea', badge: 'badge-red' }
+    ];
+    const SUB_MAP = Object.fromEntries(SUBJECTS.map((s) => [s.id, s]));
+
+    // 15 periods Mon–Thu (7.5h each = 30.0h) + 14 periods Fri (7.0h) = 74 periods (37.0h)
+    // Subject totals: sci=14, ind=12, eng=12, mat=12, soc=12, pea=12 (sum=74)
+    const TIMETABLE_GRID = {
+      Mon: ['mat','mat','eng','eng','sci', 'sci','ind','ind','soc','soc', 'pea','pea','sci','eng','ind'], // 15 (3 sci,2 ind,3 eng,2 mat,2 soc,2 pea) -> adjust exact below!
+      Tue: [], Wed: [], Thu: [], Fri: []
+    };
+    // Exact balanced matrix:
+    // Count check per day:
+    // Mon (15): sci:3, eng:3, mat:3, ind:2, soc:2, pea:2 = 15
+    // Tue (15): sci:3, ind:3, mat:2, eng:2, soc:3, pea:2 = 15
+    // Wed (15): sci:3, eng:2, mat:3, ind:2, soc:2, pea:3 = 15
+    // Thu (15): sci:3, ind:3, eng:2, mat:2, soc:3, pea:2 = 15
+    // Fri (14): sci:2, ind:2, eng:3, mat:2, soc:2, pea:3 = 14
+    // Totals: sci=3+3+3+3+2=14 (7.0h), ind=2+3+2+3+2=12 (6.0h), eng=3+2+2+2+3=12 (6.0h),
+    //         mat=3+2+3+2+2=12 (6.0h), soc=2+3+2+3+2=12 (6.0h), pea=2+2+3+2+3=12 (6.0h). SUM=74 (37.0h)!
+    TIMETABLE_GRID.Mon = ['mat','mat','eng','eng','sci', 'sci','ind','ind','soc','soc', 'pea','pea','sci','mat','eng'];
+    TIMETABLE_GRID.Tue = ['eng','eng','sci','sci','mat', 'mat','ind','ind','soc','soc', 'pea','pea','sci','ind','soc'];
+    TIMETABLE_GRID.Wed = ['sci','sci','mat','mat','eng', 'eng','ind','ind','pea','pea', 'soc','soc','sci','mat','pea'];
+    TIMETABLE_GRID.Thu = ['mat','mat','sci','sci','ind', 'ind','eng','eng','soc','soc', 'pea','pea','sci','ind','soc'];
+    TIMETABLE_GRID.Fri = ['eng','eng','sci','sci','mat', 'mat','ind','ind','soc','soc', 'pea','pea','eng','pea'];
+
+    const PERIOD_SLOTS = [
+      { type: 'break', time: '07:30–07:45', label: 'Morning Assembly & National Pledge (Excluded from 37.0h)' },
+      { type: 'period', idx: 0, time: '07:45–08:15', label: 'P1' },
+      { type: 'period', idx: 1, time: '08:15–08:45', label: 'P2' },
+      { type: 'period', idx: 2, time: '08:45–09:15', label: 'P3' },
+      { type: 'period', idx: 3, time: '09:15–09:45', label: 'P4' },
+      { type: 'period', idx: 4, time: '09:45–10:15', label: 'P5' },
+      { type: 'break', time: '10:15–10:45', label: 'Tea Break — 30 min (Excluded)' },
+      { type: 'period', idx: 5, time: '10:45–11:15', label: 'P6' },
+      { type: 'period', idx: 6, time: '11:15–11:45', label: 'P7' },
+      { type: 'period', idx: 7, time: '11:45–12:15', label: 'P8' },
+      { type: 'period', idx: 8, time: '12:15–12:45', label: 'P9' },
+      { type: 'period', idx: 9, time: '12:45–13:15', label: 'P10' },
+      { type: 'break', time: '13:15–14:00', label: 'Lunch Break — 45 min (Excluded)' },
+      { type: 'period', idx: 10, time: '14:00–14:30', label: 'P11' },
+      { type: 'period', idx: 11, time: '14:30–15:00', label: 'P12' },
+      { type: 'period', idx: 12, time: '15:00–15:30', label: 'P13' },
+      { type: 'period', idx: 13, time: '15:30–16:00', label: 'P14' },
+      { type: 'period', idx: 14, time: '16:00–16:30', label: 'P15 (Fri: Clubs/Tidy-Up)' }
+    ];
+
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    const DAY_LABELS = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
+
+    const TERM1_2027 = [
+      { wk: 1, dates: 'Tue 12 – Fri 15 Jan 2027', status: 'Opening Week (4 days)', netHours: 29.5, note: 'Term 1 opens Tue 12 Jan; orientation & baseline profiling.' },
+      { wk: 2, dates: 'Mon 18 – Fri 22 Jan 2027', status: 'Full Week', netHours: 37.0, note: 'Foundation concepts & diagnostic assessments.' },
+      { wk: 3, dates: 'Mon 25 – Fri 29 Jan 2027', status: 'Full Week', netHours: 37.0, note: 'Core skills + SBP Stage 1 problem identification.' },
+      { wk: 4, dates: 'Mon 1 – Fri 5 Feb 2027', status: 'Full Week', netHours: 37.0, note: 'Unit investigations & community heritage links.' },
+      { wk: 5, dates: 'Mon 8 – Fri 12 Feb 2027', status: 'Full Week', netHours: 37.0, note: 'Mid-term revision & SBP Stage 2 investigation.' },
+      { wk: 6, dates: 'Mon 15 – Fri 19 Feb 2027', status: 'Full Week (Active Demo)', netHours: 37.0, note: '100% MoPSE Table 4 compliance verified (74 periods).' },
+      { wk: 7, dates: 'Mon 22 – Fri 26 Feb 2027', status: 'Holiday: Mon 22 Feb', netHours: 29.5, isHoliday: true, note: 'Robert Gabriel Mugabe National Youth Day (Sun 21 Feb 2027, observed Mon 22 Feb 2027).' },
+      { wk: 8, dates: 'Mon 1 – Fri 5 Mar 2027', status: 'Full Week', netHours: 37.0, note: 'Practical demonstrations & SBP Stage 3–4.' },
+      { wk: 9, dates: 'Mon 8 – Fri 12 Mar 2027', status: 'Full Week', netHours: 37.0, note: 'Mock tests & Grade 5/7 checkpoint prep.' },
+      { wk: 10, dates: 'Mon 15 – Fri 19 Mar 2027', status: 'End-of-Term SA', netHours: 37.0, note: 'Summative Paper 1 (MCQ) & Paper 2 (Structured).' },
+      { wk: 11, dates: 'Mon 22 – Thu 25 Mar 2027', status: 'Closing Week (4 days)', netHours: 29.5, note: 'Report cards & profiling. Good Friday is Fri 26 Mar 2027; Easter Monday is Mon 29 Mar 2027.' }
+    ];
+
+    const SBP_STAGES = [
+      { id: 's1', name: '1. Problem Identification', max: 5, desc: 'Clearly defines a real-life Zimbabwean community/school problem.' },
+      { id: 's2', name: '2. Investigation of Related Ideas', max: 10, desc: 'Researches existing solutions, indigenous knowledge & materials.' },
+      { id: 's3', name: '3. Generation of Possible Solutions', max: 10, desc: 'Proposes 2–3 feasible ideas with simple sketches/notes.' },
+      { id: 's4', name: '4. Development of Chosen Idea', max: 10, desc: 'Builds prototype, model, artwork, or structured solution.' },
+      { id: 's5', name: '5. Testing & Evaluation', max: 10, desc: 'Tests solution against criteria and records improvements.' },
+      { id: 's6', name: '6. Presentation of Final Solution', max: 5, desc: 'Communicates results clearly with neat HBC documentation.' }
+    ];
+
+    const EXIT_PILLARS = [
+      { id: 'critical', label: 'Critical Thinking & Problem Solving' },
+      { id: 'ubuntu', label: 'Unhu / Ubuntu / Vumunhu Values' },
+      { id: 'collab', label: 'Collaboration & Communication' },
+      { id: 'digital', label: 'Digital & Financial Literacy' },
+      { id: 'heritage', label: 'Heritage & Entrepreneurship' }
+    ];
+
+    const TEN_PRINCIPLES = [
+      'Learner-centred & inclusive (leaves no learner behind)',
+      'Valid — measures stated HBC syllabus outcomes',
+      'Reliable & consistent across classes and terms',
+      'Fair, transparent & culturally responsive',
+      'Continuous & integrated with daily teaching (CA + SA)',
+      'Authentic — links to real Zimbabwean life & heritage',
+      'Constructive feedback that guides next steps',
+      'Uses multiple methods (practical, oral, written, SBP)',
+      'Promotes self- and peer-assessment habits',
+      'Respects ethical record-keeping & learner privacy'
+    ];
+
+    const LANG_PACKS = {
+      IsiNdebele: {
+        greeting: 'Salibonani!',
+        encourage: 'Qhubeka ufunda kuhle!',
+        holidayMsg: 'ILanga leNtsha leSizwe (Mon 22 Feb 2027) — Akulamfundiso.',
+        indName: 'IsiNdebele',
+        vocab: {
+          sci: 'Isayensi leThekhinoloji',
+          ind: 'IsiNdebele',
+          eng: 'IsiNgisi',
+          mat: 'Izibalo',
+          soc: 'Izifundo zeNhlalo',
+          pea: 'Ezemidlalo leZobuciko'
+        },
+        words: [
+          { term: 'Amanzi', eng: 'Water' },
+          { term: 'Umhlabathi', eng: 'Soil' },
+          { term: 'Imvelo', eng: 'Environment / Heritage' },
+          { term: 'Inhlonipho', eng: 'Respect (Ubuntu)' },
+          { term: 'Isibalo', eng: 'Number / Calculation' }
+        ]
+      },
+      ChiShona: {
+        greeting: 'Makadii / Mhoroi!',
+        encourage: 'Ramba uchiverenga zvakanaka!',
+        holidayMsg: 'Zuva reVechidiki reNyika (Mon 22 Feb 2027) — Hapana zvidzidzo.',
+        indName: 'ChiShona',
+        vocab: {
+          sci: 'Sainzi neTekinoroji',
+          ind: 'ChiShona',
+          eng: 'Chirungu',
+          mat: 'Masvomhu',
+          soc: 'Zvidzidzo zveNzanga',
+          pea: 'Mitambo neUnyanzvi'
+        },
+        words: [
+          { term: 'Mvura', eng: 'Water' },
+          { term: 'Ivhu', eng: 'Soil' },
+          { term: 'Nhaka', eng: 'Heritage' },
+          { term: 'Unhu / Tsika', eng: 'Good character (Ubuntu)' },
+          { term: 'Nhamba', eng: 'Number / Calculation' }
+        ]
+      }
+    };
+
+    const GRADE_SYLLABUS = {
+      3: {
+        milestone: 'Foundation Junior',
+        weeklyTheme: 'Local Environment, Healthy Habits & Place Value',
+        weeklyGoal: 'Build confident reading, number bonds up to 1,000, soil/plant care, and community respect.',
+        sbpPrompt: 'Create a labelled poster or simple recycled seed-starter pot showing how to care for a garden plant at school.',
+        topics: {
+          sci: { topic: 'Soil Types & Plant Needs', outcome: 'Identify sandy, clay & loam soil and list 3 needs of growing plants.', practical: 'Hands-on soil texture feel test with school garden samples.' },
+          ind: { topic: 'Oral Stories & Greetings', outcome: 'Use respectful morning/afternoon greetings and retell a local folktale.', practical: 'Pair role-play greeting elders politely.' },
+          eng: { topic: 'Phonics, Reading & Sentences', outcome: 'Read a short passage aloud and write 5 punctuated sentences.', practical: 'Shared reading circle with picture word cards.' },
+          mat: { topic: 'Place Value & Addition to 1,000', outcome: 'Write H-T-U values and add 3-digit numbers with regrouping.', practical: 'Bottle-top bundling in groups of 10s and 100s.' },
+          soc: { topic: 'My Family & Unhu/Ubuntu', outcome: 'Explain 3 family roles and demonstrate sharing and honesty.', practical: 'Draw a family tree and label roles.' },
+          pea: { topic: 'Locomotion & Folk Rhythms', outcome: 'Perform safe hopping/running relays and clap simple 4-beat patterns.', practical: 'Outdoor cone relay + clapping circle.' }
+        },
+        notes: [
+          { sub: 'sci', title: 'Three Soil Types', body: 'Sandy soil feels gritty and drains water fast. Clay soil is sticky when wet and holds lots of water. Loam soil mixes sand, clay, and humus — best for crops like maize and vegetables.' },
+          { sub: 'mat', title: 'Hundreds, Tens & Units (H-T-U)', body: 'In 348, the digit 3 is 300 (Hundreds), 4 is 40 (Tens), and 8 is 8 (Units). Always align columns before adding!' },
+          { sub: 'soc', title: 'Unhu / Ubuntu at Home', body: 'We show respect by greeting elders, helping with chores, telling the truth, and caring for younger siblings.' }
+        ],
+        sampleQs: [
+          { sub: 'sci', q: 'Which soil type is BEST for growing vegetables in a school garden? Give one reason.', marks: 2, ans: 'Loam soil (1). It holds enough water and has rich humus/nutrients for roots (1).' },
+          { sub: 'mat', q: 'Work out: 245 + 138 = ?', marks: 2, ans: 'Units: 5+8=13 (write 3, carry 1). Tens: 4+3+1=8. Hundreds: 2+1=3. Answer = 383.' }
+        ],
+        cueCards: [
+          { sub: 'sci', q: 'Which soil feels sticky when wet?', a: 'Clay soil — its tiny particles hold water tightly.' },
+          { sub: 'mat', q: 'What is the value of 7 in 472?', a: '70 (7 tens).' },
+          { sub: 'soc', q: 'Name two values of Unhu / Ubuntu.', a: 'Respect (Inhlonipho / Rukudzo) and honesty / sharing.' }
+        ],
+        quiz: [
+          { sub: 'sci', q: 'Which part of a plant absorbs water from the soil?', opts: ['Roots', 'Petals', 'Fruit', 'Seed coat'], ans: 0, exp: 'Roots anchor the plant and absorb water and minerals.' },
+          { sub: 'mat', q: 'What is 320 + 150?', opts: ['450', '470', '490', '570'], ans: 1, exp: '300+100 = 400 and 20+50 = 70 → 470.' },
+          { sub: 'eng', q: 'Choose the sentence with correct punctuation:', opts: ['tendai lives in bulawayo', 'Tendai lives in Bulawayo.', 'tendai lives in Bulawayo', 'Tendai lives in bulawayo.'], ans: 1, exp: 'Capitalize sentence start and proper nouns, end with a full stop.' }
+        ]
+      },
+      4: {
+        milestone: 'Consolidation Junior',
+        weeklyTheme: 'Water Cycle, Multiplication & Zimbabwe Provinces',
+        weeklyGoal: 'Master multiplication tables to 10×10, explain water conservation, and identify Zimbabwe’s provinces.',
+        sbpPrompt: 'Build a simple rainwater capture model or drip-irrigation bottle for a school herb bed.',
+        topics: {
+          sci: { topic: 'States of Matter & Water Cycle', outcome: 'Describe evaporation, condensation & rainfall in Zimbabwe.', practical: 'Covered warm-water cup condensation demo.' },
+          ind: { topic: 'Descriptive Paragraphs', outcome: 'Write a 6-sentence paragraph describing a rainy day using local idioms.', practical: 'Vocabulary wall & peer reading.' },
+          eng: { topic: 'Comprehension & Tenses', outcome: 'Distinguish past, present & future tense verbs accurately.', practical: 'Action-verb flashcard sentence relay.' },
+          mat: { topic: 'Multiplication & Division Facts', outcome: 'Multiply 2-digit numbers by 1-digit and solve equal-sharing problems.', practical: 'Array grid using maize kernels/counters.' },
+          soc: { topic: 'Map of Zimbabwe & Provinces', outcome: 'Name at least 6 of Zimbabwe’s 10 provinces and locate your own.', practical: 'Blank map tracing & colouring.' },
+          pea: { topic: 'Balance, Ball Skills & Clay Art', outcome: 'Execute chest passes and mould a traditional pot shape.', practical: 'Partner passing drill + clay coil modelling.' }
+        },
+        notes: [
+          { sub: 'sci', title: 'The Water Cycle', body: 'Heat from the sun turns liquid water into vapour (evaporation). Vapour cools in the sky to form clouds (condensation), then falls as rain (precipitation).' },
+          { sub: 'mat', title: 'Multiplication as Repeated Addition', body: '6 × 4 means 4 groups of 6 = 24. Knowing tables helps solve shopping and farming problems quickly.' },
+          { sub: 'soc', title: 'Zimbabwe’s 10 Provinces', body: 'Zimbabwe has 2 metropolitan provinces (Harare, Bulawayo) and 8 rural provinces including Manicaland, Masvingo, Midlands, Mashonaland (C/E/W), and Matabeleland (N/S).' }
+        ],
+        sampleQs: [
+          { sub: 'sci', q: 'Define evaporation and give one example seen at home.', marks: 2, ans: 'Evaporation is liquid water changing into water vapour due to heat (1), e.g., wet clothes drying on a washing line (1).' },
+          { sub: 'soc', q: 'Name the two metropolitan provinces of Zimbabwe.', marks: 2, ans: 'Harare and Bulawayo.' }
+        ],
+        cueCards: [
+          { sub: 'sci', q: 'What turns water vapour into clouds?', a: 'Condensation (cooling in the atmosphere).' },
+          { sub: 'mat', q: 'What is 8 × 7?', a: '56.' },
+          { sub: 'eng', q: 'Give the past tense of "go" and "write".', a: 'went, wrote.' }
+        ],
+        quiz: [
+          { sub: 'sci', q: 'Which process changes liquid water to gas?', opts: ['Freezing', 'Evaporation', 'Melting', 'Condensation'], ans: 1, exp: 'Evaporation occurs when liquid water absorbs heat and becomes vapour.' },
+          { sub: 'mat', q: 'A teacher shares 36 pencils equally among 6 learners. How many each?', opts: ['5', '6', '7', '8'], ans: 1, exp: '36 ÷ 6 = 6 pencils each.' },
+          { sub: 'soc', q: 'How many provinces does Zimbabwe have in total?', opts: ['8', '9', '10', '12'], ans: 2, exp: 'Zimbabwe has 10 provinces (8 rural + 2 metropolitan).' }
+        ]
+      },
+      5: {
+        milestone: 'District Checkpoint',
+        weeklyTheme: 'Clean Water Filtration, Fractions & Heritage Sites',
+        weeklyGoal: 'Prepare for Grade 5 District Checkpoint: fractions/decimals, clean water systems, guided compositions & Great Zimbabwe heritage.',
+        sbpPrompt: 'Design and test a low-cost sand-and-charcoal water filter using recycled plastic bottles for rural school water clarity.',
+        topics: {
+          sci: { topic: 'Clean Water & Filtration Systems', outcome: 'Explain waterborne diseases, construct a layered sand/gravel/charcoal filter & compare turbidity.', practical: 'Bottle filtration lab with muddy water, gravel, sand & charcoal.' },
+          ind: { topic: 'Proverbs, Comprehension & Letters', outcome: 'Interpret 3 traditional proverbs and write an informal letter to a grandparent.', practical: 'Proverb dramatisation & peer letter editing.' },
+          eng: { topic: 'Guided Composition & Parts of Speech', outcome: 'Plan a 3-paragraph story using adjectives, conjunctions & direct speech.', practical: 'Story-board sequencing before drafting.' },
+          mat: { topic: 'Fractions, Decimals & Word Problems', outcome: 'Add/subtract fractions with like & unlike denominators; convert simple fractions to decimals.', practical: 'Fraction strip folding with A4 paper.' },
+          soc: { topic: 'Great Zimbabwe & National Heritage', outcome: 'Explain why Great Zimbabwe was built and list 3 ways to preserve monuments & youth culture.', practical: 'Mini stone-wall pattern sketch (no-mortar design).' },
+          pea: { topic: 'Athletics Sprints, Song & Zimbabwean Craft', outcome: 'Demonstrate crouch start technique and compose a short heritage rhythm.', practical: 'Track start timing + recycled craft weaving.' }
+        },
+        notes: [
+          { sub: 'sci', title: 'Layered Water Filtration (HBC Practical)', body: 'A simple filter layers coarse gravel (traps big debris), fine sand (traps silt), and crushed charcoal (absorbs odour/impurities). Always BOIL or chlorinate filtered water before drinking to kill invisible germs!' },
+          { sub: 'mat', title: 'Adding Fractions with Different Denominators', body: 'Find the Lowest Common Multiple (LCM) of the denominators first. Example: 1/2 + 1/4 = 2/4 + 1/4 = 3/4. To convert 3/4 to a decimal: 3 ÷ 4 = 0.75.' },
+          { sub: 'soc', title: 'Great Zimbabwe & Youth Day (22 Feb 2027)', body: 'Great Zimbabwe near Masvingo features dry-stone granite walls built without mortar by our ancestors. In 2027, National Youth Day (21 Feb) falls on Sunday, so Monday 22 Feb 2027 is the observed public holiday.' }
+        ],
+        sampleQs: [
+          { sub: 'sci', q: 'Why must filtered water STILL be boiled or treated before drinking? [2 marks]', marks: 2, ans: 'Filtration only removes visible dirt and particles (1). Boiling/chlorination kills harmful microscopic germs/bacteria that cause cholera and typhoid (1).' },
+          { sub: 'mat', q: 'Calculate 2/3 + 1/6. Give your answer in simplest form. [3 marks]', marks: 3, ans: 'LCM of 3 and 6 is 6. Convert 2/3 = 4/6 (1). Add: 4/6 + 1/6 = 5/6 (1). Already in simplest form = 5/6 (1).' },
+          { sub: 'soc', q: 'Give TWO reasons why heritage sites like Great Zimbabwe must be protected. [2 marks]', marks: 2, ans: 'They preserve our history and national identity (1), and they attract tourism that earns revenue/jobs for Zimbabwe (1).' }
+        ],
+        cueCards: [
+          { sub: 'sci', q: 'Which layer in a bottle filter traps bad odours?', a: 'Crushed charcoal (activated carbon).' },
+          { sub: 'mat', q: 'Convert 3/4 into a decimal and percentage.', a: '0.75 and 75%.' },
+          { sub: 'soc', q: 'What is special about Great Zimbabwe’s stone walls?', a: 'They were built using fitted granite blocks WITHOUT mortar (dry-stone masonry).' },
+          { sub: 'ind', q: 'What do "Amanzi" (IsiNdebele) and "Mvura" (ChiShona) mean?', a: 'Water — essential for health, farming, and community life.' }
+        ],
+        quiz: [
+          { sub: 'sci', q: 'After filtering muddy water through sand and charcoal, what final step makes it safe to drink?', opts: ['Stirring with a spoon', 'Boiling or chlorinating it', 'Adding more sand', 'Keeping it in the sun for 2 minutes'], ans: 1, exp: 'Boiling or chlorination kills invisible disease-causing germs.' },
+          { sub: 'mat', q: 'What is 1/2 + 1/4?', opts: ['2/6', '1/6', '3/4', '2/4'], ans: 2, exp: '1/2 = 2/4; 2/4 + 1/4 = 3/4.' },
+          { sub: 'soc', q: 'In 2027, why is Monday 22 February a school holiday in Zimbabwe?', opts: ['Independence Day', 'Observed National Youth Day', 'Heroes Day', 'Easter Monday'], ans: 1, exp: 'National Youth Day (21 Feb 2027) falls on a Sunday, so Monday 22 Feb 2027 is observed.' },
+          { sub: 'eng', q: 'Which word is a conjunction in: "We stayed indoors because it was raining."?', opts: ['indoors', 'because', 'raining', 'stayed'], ans: 1, exp: '"because" joins two clauses by showing reason.' }
+        ]
+      },
+      6: {
+        milestone: 'Pre-Exit Junior',
+        weeklyTheme: 'Renewable Energy, Percentages & Trade History',
+        weeklyGoal: 'Solve percentage & ratio problems, compare solar/hydro energy in Zimbabwe, and analyse pre-colonial trade.',
+        sbpPrompt: 'Construct a simple solar oven box using foil and cardboard to demonstrate clean energy heating.',
+        topics: {
+          sci: { topic: 'Solar & Hydro Energy (Kariba)', outcome: 'Compare renewable vs non-renewable sources and explain solar cooking.', practical: 'Sunlight reflection angle test with foil mirrors.' },
+          ind: { topic: 'Formal Letters & Summary', outcome: 'Write a formal request letter and summarise a 150-word text in 4 lines.', practical: 'Drafting a letter to the local councillor.' },
+          eng: { topic: 'Active/Passive Voice & Debates', outcome: 'Transform active sentences to passive and argue a motion politely.', practical: 'Mini debate: "Solar beats firewood."' },
+          mat: { topic: 'Percentages, Ratio & Profit/Loss', outcome: 'Calculate percentage discounts, simple ratios & market stall profit.', practical: 'Mock tuckshop budget calculation sheet.' },
+          soc: { topic: 'Pre-Colonial Trade & Governance', outcome: 'Describe trade goods at Great Zimbabwe, Mutapa & Ndebele States.', practical: 'Trade route map arrows (gold, ivory, beads).' },
+          pea: { topic: 'Netball/Football Tactics & Music Notation', outcome: 'Apply spacing principles in team games and read basic tonic sol-fa.', practical: '3v2 passing drill + singing d-r-m-f-s.' }
+        },
+        notes: [
+          { sub: 'sci', title: 'Renewable Energy in Zimbabwe', body: 'Kariba Dam generates hydro-electric power from moving water, while sunny Zimbabwe has huge solar potential. Renewable sources do not run out and cause far less pollution than coal or firewood.' },
+          { sub: 'mat', title: 'Percentages & Profit', body: 'Profit = Selling Price − Cost Price. Percentage = (Part ÷ Whole) × 100. Example: 20% of \$50 = 0.20 × 50 = \$10.' }
+        ],
+        sampleQs: [
+          { sub: 'sci', q: 'State two advantages of solar energy over firewood in rural Zimbabwe.', marks: 2, ans: 'It is renewable/free from sunlight (1) and reduces deforestation/indoor smoke (1).' },
+          { sub: 'mat', q: 'A dress costs \$40 and is sold at a 25% discount. What is the new price?', marks: 2, ans: '25% of \$40 = \$10 discount (1). New price = \$40 − \$10 = \$30 (1).' }
+        ],
+        cueCards: [
+          { sub: 'sci', q: 'Name Zimbabwe’s largest hydro-electric power station.', a: 'Kariba Power Station.' },
+          { sub: 'mat', q: 'Find 15% of 200.', a: '30.' }
+        ],
+        quiz: [
+          { sub: 'sci', q: 'Which energy source is NON-renewable?', opts: ['Solar', 'Hydro', 'Coal', 'Wind'], ans: 2, exp: 'Coal takes millions of years to form and runs out once burned.' },
+          { sub: 'mat', q: 'What is 25% of 80?', opts: ['15', '20', '25', '40'], ans: 1, exp: '25% = 1/4, and 80 ÷ 4 = 20.' }
+        ]
+      },
+      7: {
+        milestone: 'ZIMSEC Exit',
+        weeklyTheme: 'ZIMSEC Readiness: Ecosystems, Algebra & Constitution',
+        weeklyGoal: 'Achieve ZIMSEC Paper 1 & 2 readiness: algebraic equations, electricity & ecosystems, essay mastery, and Zimbabwe’s Constitution.',
+        sbpPrompt: 'Develop a data-backed school sustainability project (waste recycling, biogas sketch, or drip-irrigated vegetable enterprise) with cost/profit analysis.',
+        topics: {
+          sci: { topic: 'Ecosystems, Food Webs & Simple Circuits', outcome: 'Construct food webs, identify producers/consumers & draw series vs parallel circuits.', practical: 'Battery-bulb-switch series/parallel circuit lab.' },
+          ind: { topic: 'ZIMSEC Essay & Idioms Mastery', outcome: 'Write a 120–150 word narrative/argumentative essay with rich idioms & grammar.', practical: 'Timed 25-min ZIMSEC Paper 2 practice.' },
+          eng: { topic: 'Reported Speech & Exam Comprehension', outcome: 'Convert direct to reported speech and answer inferential questions with evidence.', practical: 'Past-paper style timed reading drill.' },
+          mat: { topic: 'Algebra, Area/Volume & Exam Ratios', outcome: 'Solve linear equations, calculate composite area & cuboid volume.', practical: 'Measure classroom floor/box dimensions for volume.' },
+          soc: { topic: 'Zimbabwe Constitution & Children’s Rights', outcome: 'Explain the 3 arms of government, separation of powers & key responsibilities.', practical: 'Class mock-parliament bill debate.' },
+          pea: { topic: 'Sports Science, Entrepreneurship & Exhibition', outcome: 'Demonstrate warm-up physiology and curate a craft portfolio.', practical: 'Pulse-rate before/after sprint experiment.' }
+        },
+        notes: [
+          { sub: 'sci', title: 'Series vs Parallel Circuits', body: 'In a series circuit, current has ONE path — if one bulb breaks, all go out. In a parallel circuit, each bulb has its own branch — if one breaks, the others stay lit (used in Zimbabwean homes!).' },
+          { sub: 'mat', title: 'Simple Linear Equations & Volume', body: 'Solve 3x + 5 = 20 → subtract 5 (3x = 15) → divide by 3 (x = 5). Volume of cuboid = Length × Width × Height (cm³ or m³).' },
+          { sub: 'soc', title: 'Three Arms of Government', body: '1) Legislature (Parliament — makes laws), 2) Executive (President & Cabinet — implements laws), 3) Judiciary (Courts — interprets laws & protects rights).' }
+        ],
+        sampleQs: [
+          { sub: 'sci', q: 'Why are household lights wired in parallel rather than series? [2 marks]', marks: 2, ans: 'Each bulb gets full voltage and stays bright (1), and if one bulb blows, the other lights remain on (1).' },
+          { sub: 'mat', q: 'Solve for x: 4x − 7 = 21 [2 marks]', marks: 2, ans: '4x = 21 + 7 = 28 (1). x = 28 ÷ 4 = 7 (1).' },
+          { sub: 'soc', q: 'Name the three arms of the Zimbabwean government. [3 marks]', marks: 3, ans: 'Executive (1), Legislature / Parliament (1), and Judiciary / Courts (1).' }
+        ],
+        cueCards: [
+          { sub: 'mat', q: 'Formula for the volume of a rectangular prism (cuboid)?', a: 'V = Length × Width × Height.' },
+          { sub: 'sci', q: 'What is a producer in a food chain?', a: 'A green plant that makes its own food via photosynthesis.' },
+          { sub: 'soc', q: 'Which arm of government interprets laws?', a: 'The Judiciary (Courts).' }
+        ],
+        quiz: [
+          { sub: 'mat', q: 'If 3x + 4 = 19, what is x?', opts: ['3', '4', '5', '6'], ans: 2, exp: '3x = 15 → x = 5.' },
+          { sub: 'sci', q: 'In a parallel circuit, if one bulb burns out, what happens to the others?', opts: ['All turn off', 'They stay lit', 'Battery explodes', 'Nothing conducts ever again'], ans: 1, exp: 'Each branch is independent in a parallel circuit.' },
+          { sub: 'soc', q: 'Which arm of government makes laws in Zimbabwe?', opts: ['Judiciary', 'Legislature (Parliament)', 'Police', 'Schools'], ans: 1, exp: 'Parliament (Senate + National Assembly) forms the Legislature.' }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       3. DATA STORE (localStorage + Cross-Tab Storage Sync)
+       ===================================================================== */
+    function defaultSchemeRows(grade) {
+      const g = GRADE_SYLLABUS[grade];
+      return SUBJECTS.map((s) => ({
+        subjectId: s.id,
+        topic: g.topics[s.id].topic,
+        duration: `${s.targetHours.toFixed(1)}h (${s.targetPeriods}p)`,
+        objectives: g.topics[s.id].outcome,
+        methods: g.topics[s.id].practical,
+        som: `HBC Syllabus Gr${grade} • Charts • Local Materials`,
+        evaluation: 'Ongoing observation & CA check'
+      }));
+    }
+
+    function defaultAssessment(grade) {
+      return {
+        learnerName: grade === 7 ? 'Kudakwashe Chikwanda' : 'Nomalanga Dube',
+        sbp: { s1: 4, s2: 8, s3: 8, s4: 8, s5: 7, s6: 4 }, // 39/50
+        pillars: { critical: 4, ubuntu: 5, collab: 4, digital: 3, heritage: 4 }, // out of 5
+        saSplit: 40, // Paper 1 weight inside SA (Paper 2 = 100 - saSplit)
+        paper1: 78,
+        paper2: 72,
+        principles: TEN_PRINCIPLES.map((_, i) => i < 7)
+      };
+    }
+
+    async function buildSeedDB() {
+      const seedUser = async (id, role, name, email, pw, province, language, grade, school, classCode) => {
+        const salt = CryptoUtil.randomSalt(16);
+        const passwordHash = await CryptoUtil.hashPassword(pw, salt);
+        return { id, role, name, email: email.toLowerCase(), salt, passwordHash, province, language, grade, school, classCode, onboarded: true, createdAt: '2027-01-12T08:00:00Z' };
+      };
+
+      const users = [
+        await seedUser('u_tg5', 'teacher', 'Tendai Ncube', 'teacher.g5@zimlearn.local', 'ZimTeach#2027!', 'Bulawayo', 'IsiNdebele', 5, 'Kumalo Primary School', 'KUM-G5A'),
+        await seedUser('u_tg7', 'teacher', 'Chipo Moyo', 'teacher.g7@zimlearn.local', 'ZimExit#2027!', 'Harare', 'ChiShona', 7, 'Mount Pleasant Primary School', 'HRE-G7B'),
+        await seedUser('u_sg5', 'student', 'Nomalanga Dube', 'student.g5@zimlearn.local', 'ZimPupil#2027!', 'Bulawayo', 'IsiNdebele', 5, 'Kumalo Primary School', 'KUM-G5A'),
+        await seedUser('u_pg5', 'parent', 'Rumbidzai Dube', 'parent.g5@zimlearn.local', 'ZimParent#2027!', 'Bulawayo', 'IsiNdebele', 5, 'Kumalo Primary School', 'KUM-G5A')
+      ];
+
+      const schemePlans = {};
+      const assessments = {};
+      [3, 4, 5, 6, 7].forEach((gr) => {
+        schemePlans[gr] = defaultSchemeRows(gr);
+        assessments[gr] = defaultAssessment(gr);
+      });
+
+      return {
+        version: 1,
+        users,
+        schemePlans,
+        assessments,
+        homework: [
+          {
+            id: 'hw_1',
+            classCode: 'KUM-G5A',
+            grade: 5,
+            subjectId: 'sci',
+            topic: 'Clean Water & Filtration Systems',
+            title: 'Home Water Filter Diagram & Safety Note',
+            instructions: 'Draw a 3-layer bottle filter (gravel, sand, charcoal) and write TWO sentences explaining why filtered water still needs boiling.',
+            dueDate: '2027-02-19',
+            maxMarks: 10,
+            assignedBy: 'Tendai Ncube',
+            createdAt: '2027-02-15T09:00:00Z'
+          },
+          {
+            id: 'hw_2',
+            classCode: 'KUM-G5A',
+            grade: 5,
+            subjectId: 'mat',
+            topic: 'Fractions & Decimals',
+            title: 'Worksheet: Adding Fractions',
+            instructions: 'Solve: (a) 1/2 + 1/4   (b) 2/3 + 1/6   (c) Convert 3/4 to a decimal and percentage.',
+            dueDate: '2027-02-23',
+            maxMarks: 15,
+            assignedBy: 'Tendai Ncube',
+            createdAt: '2027-02-16T10:30:00Z'
+          }
+        ],
+        submissions: [
+          {
+            hwId: 'hw_1',
+            studentId: 'u_sg5',
+            studentName: 'Nomalanga Dube',
+            answer: 'Layer 1 (top): coarse gravel catches leaves. Layer 2: fine sand traps mud. Layer 3: charcoal reduces smell. We MUST still boil the water to kill invisible bacteria.',
+            submittedAt: '2027-02-16T16:20:00Z',
+            score: 9,
+            feedback: 'Excellent clear labelling and safety explanation! Keep it up, Nomalanga.'
+          }
+        ],
+        quizProgress: {},
+        masteredCards: {},
+        geminiApiKey: ''
+      };
+    }
+
+    let DB = null;
+    let STATE = {
+      user: null,
+      remember: true,
+      grade: 5,
+      lang: 'IsiNdebele',
+      weekMode: 6, // 6 = Full 37.0h, 7 = Holiday Mon 22 Feb (29.5h)
+      activeDay: 'Mon',
+      activeTab: '',
+      studyTab: 'notes',
+      studySubject: 'all',
+      cueIndex: 0,
+      cueFlipped: false,
+      quizAnswers: {},
+      chatTeacher: [],
+      chatStudent: [],
+      mobileFrame: false,
+      signupRole: 'teacher'
+    };
+
+    function loadDBFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+      } catch (e) {
+        toast('Could not save locally: storage limit reached.', 'warn');
+      }
+    }
+
+    function getSessionUserId() {
+      return localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || null;
+    }
+
+    function setSession(userId, remember) {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      if (remember) localStorage.setItem(SESSION_KEY, userId);
+      else sessionStorage.setItem(SESSION_KEY, userId);
+    }
+
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    /* =====================================================================
+       4. UI HELPERS (Toast, Escape, Modal)
+       ===================================================================== */
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toast(msg, type = 'info') {
+      const root = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      if (type === 'error') el.style.borderLeftColor = '#F04438';
+      if (type === 'success') el.style.borderLeftColor = '#22C55E';
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 3200);
+    }
+
+    function openModal(title, bodyHtml) {
+      const root = document.getElementById('modal-root');
+      root.className = 'modal-backdrop';
+      root.innerHTML = `<div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3>${esc(title)}</h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
+        </div>
+        <div>${bodyHtml}</div>
+      </div>`;
+      root.onclick = closeModal;
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.className = 'hidden';
+      root.innerHTML = '';
+      root.onclick = null;
+    }
+
+    function showAuthAlert(msg, type = 'error') {
+      const box = document.getElementById('auth-alert');
+      box.className = `alert alert-${type}`;
+      box.textContent = msg;
+    }
+
+    function hideAuthAlert() {
+      const box = document.getElementById('auth-alert');
+      box.className = 'hidden';
+      box.textContent = '';
+    }
+
+    /* =====================================================================
+       5. AUTH HANDLERS (Zero Firebase!)
+       ===================================================================== */
+    function switchAuthTab(tab) {
+      hideAuthAlert();
+      document.querySelectorAll('.auth-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.authTab === tab));
+      document.getElementById('form-signin').classList.toggle('hidden', tab !== 'signin');
+      document.getElementById('form-signup').classList.toggle('hidden', tab !== 'signup');
+      document.getElementById('form-reset').classList.toggle('hidden', tab !== 'reset');
+    }
+
+    function selectSignupRole(role) {
+      STATE.signupRole = role;
+      document.querySelectorAll('.role-card').forEach((c) => c.classList.toggle('active', c.dataset.role === role));
+      document.getElementById('su-school-wrap').classList.toggle('hidden', role !== 'teacher');
+      document.getElementById('su-code-wrap').classList.toggle('hidden', role === 'teacher');
+    }
+
+    function updatePwStrength(pw) {
+      let score = 0;
+      if (pw.length >= 6) score += 25;
+      if (pw.length >= 10) score += 25;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 25;
+      if (/[\d\W]/.test(pw)) score += 25;
+      const fill = document.getElementById('pw-strength-fill');
+      const label = document.getElementById('pw-strength-label');
+      fill.style.width = score + '%';
+      if (score <= 25) { fill.style.background = '#D92D20'; label.textContent = 'Strength: Weak'; }
+      else if (score <= 50) { fill.style.background = '#D97706'; label.textContent = 'Strength: Fair'; }
+      else if (score <= 75) { fill.style.background = '#2563EB'; label.textContent = 'Strength: Good'; }
+      else { fill.style.background = '#0F5132'; label.textContent = 'Strength: Strong'; }
+    }
+
+    function quickFillDemo(email, pw) {
+      switchAuthTab('signin');
+      document.getElementById('si-email').value = email;
+      document.getElementById('si-password').value = pw;
+      showAuthAlert('Demo credentials filled. Click "Sign In Offline".', 'info');
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const email = document.getElementById('si-email').value.trim().toLowerCase();
+      const pw = document.getElementById('si-password').value;
+      const remember = document.getElementById('si-remember').checked;
+      const user = DB.users.find((u) => u.email.toLowerCase() === email);
+      if (!user) return showAuthAlert('No local account found for that email. Try a demo account or Create Account.');
+      const hash = await CryptoUtil.hashPassword(pw, user.salt);
+      if (hash !== user.passwordHash) return showAuthAlert('Incorrect password. You can reset it offline using your Class Join Code or demo PIN 2027.');
+      setSession(user.id, remember);
+      enterApp(user);
+      toast(`Welcome back, ${user.name}!`, 'success');
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const role = STATE.signupRole;
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const pw = document.getElementById('su-password').value;
+      const province = document.getElementById('su-province').value;
+      const language = document.getElementById('su-language').value;
+      const grade = Number(document.getElementById('su-grade').value);
+      const school = document.getElementById('su-school').value.trim() || 'Zimbabwe Primary School';
+      const joinCodeInput = document.getElementById('su-classcode').value.trim().toUpperCase();
+
+      if (DB.users.some((u) => u.email.toLowerCase() === email)) {
+        return showAuthAlert('An account with that email already exists on this device.');
+      }
+
+      const prefix = school.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'ZIM';
+      const classCode = role === 'teacher' ? `${prefix}-G${grade}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}` : (joinCodeInput || 'KUM-G5A');
+      const salt = CryptoUtil.randomSalt(16);
+      const passwordHash = await CryptoUtil.hashPassword(pw, salt);
+
+      const user = {
+        id: 'u_' + Date.now(),
+        role, name, email, salt, passwordHash, province, language, grade, school, classCode,
+        onboarded: false,
+        createdAt: new Date().toISOString()
+      };
+      DB.users.push(user);
+      saveDB();
+      setSession(user.id, true);
+      enterApp(user);
+      toast(`Account created! Class Join Code: ${classCode}`, 'success');
+    }
+
+    async function handleResetPassword(e) {
+      e.preventDefault();
+      hideAuthAlert();
+      const email = document.getElementById('rs-email').value.trim().toLowerCase();
+      const code = document.getElementById('rs-code').value.trim().toUpperCase();
+      const newPw = document.getElementById('rs-newpw').value;
+      const user = DB.users.find((u) => u.email.toLowerCase() === email);
+      if (!user) return showAuthAlert('No account found with that email.');
+      if (code !== '2027' && code !== (user.classCode || '').toUpperCase()) {
+        return showAuthAlert('Verification code does not match your Class Join Code or demo PIN 2027.');
+      }
+      user.salt = CryptoUtil.randomSalt(16);
+      user.passwordHash = await CryptoUtil.hashPassword(newPw, user.salt);
+      saveDB();
+      showAuthAlert('Password updated locally! You can now sign in with your new password.', 'success');
+      document.getElementById('si-email').value = email;
+      document.getElementById('si-password').value = '';
+    }
+
+    function signOut() {
+      closeModal();
+      clearSession();
+      STATE.user = null;
+      document.getElementById('app-outer').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      hideAuthAlert();
+      toast('Signed out.');
+    }
+
+    function enterApp(user) {
+      STATE.user = user;
+      STATE.grade = Number(user.grade) || 5;
+      STATE.lang = (user.language === 'ChiShona' || user.language === 'IsiNdebele') ? user.language : 'IsiNdebele';
+      STATE.studySubject = 'all';
+      STATE.cueIndex = 0;
+      STATE.cueFlipped = false;
+      STATE.quizAnswers = {};
+
+      if (user.role === 'teacher') STATE.activeTab = 'timetable';
+      else if (user.role === 'student') STATE.activeTab = 'today';
+      else STATE.activeTab = 'child';
+
+      if (STATE.chatTeacher.length === 0) {
+        STATE.chatTeacher.push({
+          role: 'ai',
+          text: `Salibonani / Makadii, ${user.name}! I am your ZimLearn HBC Co-Pilot (offline mode ready).\nAsk me for:\n• A 30-min lesson plan\n• Practical activity ideas\n• Bilingual ${STATE.lang} notes\n• SBP 50-mark rubric guidance\n(Optional: add a Gemini API key in Settings for live cloud answers.)`
+        });
+      }
+      if (STATE.chatStudent.length === 0) {
+        STATE.chatStudent.push({
+          role: 'ai',
+          text: `${LANG_PACKS[STATE.lang].greeting} ${user.name}! I am your Grade ${STATE.grade} Study Tutor.\nAsk me to explain a topic, give ZIMSEC-style practice questions, or translate key words into ${STATE.lang}!`
+        });
+      }
+
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('app-outer').classList.remove('hidden');
+      syncHeader();
+      renderNav();
+      renderMain();
+
+      if (!user.onboarded) {
+        user.onboarded = true;
+        saveDB();
+        openModal('Welcome to ZimLearn HBC!', `
+          <p class="muted">Your offline <strong>${esc(user.role.toUpperCase())}</strong> workspace is ready for <strong>Grade ${user.grade}</strong> (${esc(user.province)}).</p>
+          <div class="alert alert-success">
+            <div>
+              <strong>Class Join Code:</strong> <span class="mono">${esc(user.classCode)}</span><br/>
+              <span class="small">Share this code with students and parents so homework &amp; feedback sync automatically across browser tabs!</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" onclick="closeModal()">Get Started</button>
+        `);
+      }
+    }
+
+    function syncHeader() {
+      const u = STATE.user;
+      const roleLabels = { teacher: 'Teacher', student: 'Student', parent: 'Parent' };
+      document.getElementById('header-role-badge').textContent = roleLabels[u.role] || u.role;
+      document.getElementById('header-subtitle').textContent = `${u.name} • Class ${u.classCode} • 2027 Term 1`;
+      document.getElementById('ctrl-grade').value = String(STATE.grade);
+      document.getElementById('ctrl-lang').value = STATE.lang;
+      document.getElementById('btn-frame-toggle').textContent = STATE.mobileFrame ? 'Web View' : 'Mobile 390px';
+    }
+
+    function changeGrade(g) {
+      STATE.grade = Number(g);
+      STATE.cueIndex = 0;
+      STATE.cueFlipped = false;
+      STATE.quizAnswers = {};
+      renderMain();
+      toast(`Switched to Grade ${STATE.grade} (${GRADE_SYLLABUS[STATE.grade].milestone})`);
+    }
+
+    function changeLang(l) {
+      STATE.lang = l;
+      renderMain();
+      toast(`Language pack switched to ${l}`);
+    }
+
+    function setWeekMode(wk) {
+      STATE.weekMode = wk;
+      renderMain();
+    }
+
+    function toggleMobileFrame() {
+      STATE.mobileFrame = !STATE.mobileFrame;
+      document.getElementById('app-outer').classList.toggle('mobile-frame', STATE.mobileFrame);
+      syncHeader();
+    }
+
+    function setActiveTab(tab) {
+      STATE.activeTab = tab;
+      renderNav();
+      renderMain();
+      const scroller = document.getElementById('app-scroll');
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function renderNav() {
+      const role = STATE.user.role;
+      let tabs = [];
+      if (role === 'teacher') {
+        tabs = [
+          ['timetable', 'Timetable & Goals'],
+          ['scheme', 'Scheme-Cum-Plan'],
+          ['assessment', 'Assessment (Ch. 5)'],
+          ['homework', 'Homework'],
+          ['ai', 'AI Co-Pilot'],
+          ['calendar', '2027 Calendar']
+        ];
+      } else if (role === 'student') {
+        tabs = [
+          ['today', "Today's Timetable"],
+          ['study', 'Study Hub'],
+          ['homework', 'Homework'],
+          ['ai', 'AI Study Tutor'],
+          ['calendar', '2027 Calendar']
+        ];
+      } else {
+        tabs = [
+          ['child', "Child's Day"],
+          ['progress', 'Progress & Homework'],
+          ['support', 'Home Support'],
+          ['calendar', '2027 Calendar']
+        ];
+      }
+      document.getElementById('nav-tabs').innerHTML = tabs.map(([id, label]) =>
+        `<button type="button" class="nav-tab ${STATE.activeTab === id ? 'active' : ''}" onclick="setActiveTab('${id}')">${esc(label)}</button>`
+      ).join('');
+    }
+
+    /* =====================================================================
+       6. COMPLIANCE & CALCULATION HELPERS
+       ===================================================================== */
+    function computeAllocation(weekMode) {
+      const counts = Object.fromEntries(SUBJECTS.map((s) => [s.id, 0]));
+      DAYS.forEach((day) => {
+        if (weekMode === 7 && day === 'Mon') return; // National Youth Day Holiday
+        TIMETABLE_GRID[day].forEach((sid) => { counts[sid] = (counts[sid] || 0) + 1; });
+      });
+      const hours = Object.fromEntries(SUBJECTS.map((s) => [s.id, counts[s.id] * 0.5]));
+      const total = Object.values(hours).reduce((a, b) => a + b, 0);
+      return { counts, hours, total };
+    }
+
+    function zimsecBand(mark) {
+      if (mark >= 80) return { label: 'Unit 1 (Distinction)', badge: 'badge-green' };
+      if (mark >= 70) return { label: 'Unit 2 (Very Good)', badge: 'badge-green' };
+      if (mark >= 60) return { label: 'Unit 3 (Good)', badge: 'badge-blue' };
+      if (mark >= 50) return { label: 'Unit 4–5 (Credit)', badge: 'badge-gold' };
+      if (mark >= 40) return { label: 'Unit 6–7 (Pass)', badge: 'badge-orange' };
+      return { label: 'Unit 8–9 (Support Needed)', badge: 'badge-red' };
+    }
+
+    function computeCh5(assess) {
+      const sbpTotal = SBP_STAGES.reduce((sum, st) => sum + Number(assess.sbp[st.id] || 0), 0); // /50
+      const ca20 = (sbpTotal / 50) * 20;
+      const p1w = Number(assess.saSplit) / 100;
+      const p2w = 1 - p1w;
+      const saPct = (Number(assess.paper1) * p1w) + (Number(assess.paper2) * p2w);
+      const sa80 = (saPct / 100) * 80;
+      const finalMark = Math.round((ca20 + sa80) * 10) / 10;
+      return { sbpTotal, ca20: Math.round(ca20 * 10) / 10, saPct: Math.round(saPct * 10) / 10, sa80: Math.round(sa80 * 10) / 10, finalMark };
+    }
+
+    function getFilteredHomework() {
+      return DB.homework.filter((hw) => hw.classCode === STATE.user.classCode || Number(hw.grade) === STATE.grade);
+    }
+
+    /* =====================================================================
+       7. RENDER VIEWS
+       ===================================================================== */
+    function renderMain() {
+      const root = document.getElementById('main-content');
+      const tab = STATE.activeTab;
+      if (tab === 'timetable') root.innerHTML = viewTeacherTimetable();
+      else if (tab === 'scheme') root.innerHTML = viewSchemePlan();
+      else if (tab === 'assessment') root.innerHTML = viewAssessment();
+      else if (tab === 'homework') root.innerHTML = viewHomework();
+      else if (tab === 'ai') root.innerHTML = viewAIChat();
+      else if (tab === 'calendar') root.innerHTML = viewCalendar();
+      else if (tab === 'today') root.innerHTML = viewDailySchedule('student');
+      else if (tab === 'study') root.innerHTML = viewStudyHub();
+      else if (tab === 'child') root.innerHTML = viewDailySchedule('parent');
+      else if (tab === 'progress') root.innerHTML = viewParentProgress();
+      else if (tab === 'support') root.innerHTML = viewParentSupport();
+      else root.innerHTML = viewTeacherTimetable();
+    }
+
+    /* ---- Teacher: Overview & Timetable ---- */
+    function viewTeacherTimetable() {
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const lp = LANG_PACKS[STATE.lang];
+      const alloc = computeAllocation(STATE.weekMode);
+      const hwCount = getFilteredHomework().length;
+      const isHol = STATE.weekMode === 7;
+
+      const meterHtml = SUBJECTS.map((s) => {
+        const hrs = alloc.hours[s.id];
+        const pct = Math.min(100, (hrs / s.targetHours) * 100);
+        return `<div>
+          <div class="space-between small">
+            <strong>${esc(s.short)}</strong>
+            <span class="mono ${hrs === s.targetHours ? 'badge badge-green' : 'badge badge-gold'}">${hrs.toFixed(1)} / ${s.targetHours.toFixed(1)}h</span>
+          </div>
+          <div class="prog-track mt-1"><div class="prog-fill" style="width:${pct}%;background:${hrs === s.targetHours ? '#0F5132' : '#D4A017'}"></div></div>
+        </div>`;
+      }).join('');
+
+      const rowsHtml = PERIOD_SLOTS.map((slot) => {
+        if (slot.type === 'break') {
+          return `<tr class="break-row"><td colspan="6">${esc(slot.time)} — ${esc(slot.label)}</td></tr>`;
+        }
+        const cells = DAYS.map((day) => {
+          if (isHol && day === 'Mon') {
+            if (slot.idx === 0) {
+              return `<td rowspan="15" class="holiday-cell">PUBLIC HOLIDAY<br/>Mon 22 Feb 2027<br/><br/>National Youth Day<br/>(Observed; 21 Feb is Sun)<br/><br/>−7.5h</td>`;
+            }
+            return '';
+          }
+          const sid = TIMETABLE_GRID[day][slot.idx];
+          if (!sid) {
+            return `<td style="background:#F8FAF9;color:#6E8278;font-size:11px;text-align:center;">Clubs / Clean-up</td>`;
+          }
+          const s = SUB_MAP[sid];
+          const t = g.topics[sid];
+          return `<td>
+            <button type="button" class="lesson-cell ${s.colorClass}" onclick="openLessonModal('${day}',${slot.idx},'${sid}')">
+              <div class="lc-sub"><span>${esc(s.short)}</span><span>30m</span></div>
+              <div class="lc-topic">${esc(t.topic)}</div>
+            </button>
+          </td>`;
+        }).join('');
+        return `<tr><td class="time-col">${esc(slot.time)}<div class="tiny muted">${esc(slot.label)}</div></td>${cells}</tr>`;
+      }).join('');
+
+      return `
+        <div class="grid grid-4 mb-3">
+          <div class="kpi">
+            <div class="kpi-label">Active Grade</div>
+            <div class="kpi-val">Grade ${STATE.grade}</div>
+            <div class="kpi-note">${esc(g.milestone)} • ${esc(STATE.lang)}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Table 4 Weekly Hours</div>
+            <div class="kpi-val" style="color:${isHol ? '#B42318' : '#0F5132'}">${alloc.total.toFixed(1)}h</div>
+            <div class="kpi-note">${isHol ? 'Week 7 (Mon 22 Feb holiday)' : 'Week 6 — 100% Compliant'}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Assigned Homework</div>
+            <div class="kpi-val">${hwCount}</div>
+            <div class="kpi-note">Class <span class="mono">${esc(STATE.user.classCode)}</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">SBP Milestone</div>
+            <div class="kpi-val">CA 20%</div>
+            <div class="kpi-note">+ SA 80% (Ch. 5 Fig. 9)</div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Weekly Overview &amp; Goals — ${esc(g.weeklyTheme)}</h2>
+              <p class="card-sub">${esc(g.weeklyGoal)}</p>
+            </div>
+            <div class="inline-row">
+              <button type="button" class="btn btn-sm ${STATE.weekMode === 6 ? 'btn-primary' : 'btn-outline'}" onclick="setWeekMode(6)">Week 6 (Full 37.0h)</button>
+              <button type="button" class="btn btn-sm ${STATE.weekMode === 7 ? 'btn-danger' : 'btn-outline'}" onclick="setWeekMode(7)">Week 7 (Youth Day 29.5h)</button>
+            </div>
+          </div>
+          ${isHol ? `<div class="alert alert-warn"><strong>Holiday Notice:</strong> ${esc(lp.holidayMsg)} — Monday 22 February 2027 is observed because Sunday 21 Feb 2027 is Robert Gabriel Mugabe National Youth Day. Net teaching hours = <strong>29.5h</strong>.</div>` : ''}
+          <div class="grid grid-3" style="gap:12px;">${meterHtml}</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Grade ${STATE.grade} Verified Weekly Timetable (Mon–Fri)</h2>
+              <p class="card-sub">Click any 30-minute lesson to inspect topic, expected learning outcomes, practicals &amp; bilingual terms (${esc(STATE.lang)}).</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setActiveTab('scheme')">Open Scheme-Cum-Plan</button>
+          </div>
+          <div class="tt-wrap">
+            <table class="tt">
+              <thead>
+                <tr><th>Time</th><th>Monday (7.5h)</th><th>Tuesday (7.5h)</th><th>Wednesday (7.5h)</th><th>Thursday (7.5h)</th><th>Friday (7.0h)</th></tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function openLessonModal(day, idx, sid) {
+      const s = SUB_MAP[sid];
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const t = g.topics[sid];
+      const lp = LANG_PACKS[STATE.lang];
+      const slot = PERIOD_SLOTS.find((p) => p.idx === idx);
+      openModal(`${s.name} — ${DAY_LABELS[day]} ${slot ? slot.time : ''}`, `
+        <div class="inline-row mb-2">
+          <span class="badge ${s.badge}">${esc(s.short)}</span>
+          <span class="badge badge-gray">Grade ${STATE.grade} • 30 min</span>
+          <span class="badge badge-gold">${esc(STATE.lang)}: ${esc(lp.vocab[sid])}</span>
+        </div>
+        <div class="card" style="background:var(--surface-alt);margin-bottom:12px;">
+          <div class="tiny muted" style="font-weight:800;text-transform:uppercase;">Topic</div>
+          <div style="font-weight:800;font-size:15px;margin-top:2px;">${esc(t.topic)}</div>
+          <div class="tiny muted mt-2" style="font-weight:800;text-transform:uppercase;">Expected Learning Outcome</div>
+          <div class="mt-1">${esc(t.outcome)}</div>
+          <div class="tiny muted mt-2" style="font-weight:800;text-transform:uppercase;">Recommended Practical / Activity</div>
+          <div class="mt-1">${esc(t.practical)}</div>
+        </div>
+        <div class="inline-row">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal();STATE.activeTab='ai';renderNav();renderMain();sendQuickPrompt('Create a 30-min Grade ${STATE.grade} ${s.name} lesson plan on ${t.topic.replace(/'/g, '')}');">Ask AI for Lesson Plan</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal();setActiveTab('homework')">Assign Homework</button>
+        </div>
+      `);
+    }
+
+    /* ---- Teacher: Scheme-Cum-Plan ---- */
+    function viewSchemePlan() {
+      const rows = DB.schemePlans[STATE.grade] || defaultSchemeRows(STATE.grade);
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const rowsHtml = rows.map((r, i) => {
+        const s = SUB_MAP[r.subjectId] || SUBJECTS[0];
+        return `<tr>
+          <td><span class="badge ${s.badge}">${esc(s.short)}</span><div class="tiny muted mt-1">${esc(r.duration)}</div></td>
+          <td><textarea class="cell-edit" onchange="updateSchemeCell(${i},'topic',this.value)">${esc(r.topic)}</textarea></td>
+          <td><textarea class="cell-edit" onchange="updateSchemeCell(${i},'objectives',this.value)">${esc(r.objectives)}</textarea></td>
+          <td><textarea class="cell-edit" onchange="updateSchemeCell(${i},'methods',this.value)">${esc(r.methods)}</textarea></td>
+          <td><textarea class="cell-edit" onchange="updateSchemeCell(${i},'som',this.value)">${esc(r.som)}</textarea></td>
+          <td><textarea class="cell-edit" onchange="updateSchemeCell(${i},'evaluation',this.value)">${esc(r.evaluation)}</textarea></td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="print-only mb-2">
+          <h2 style="margin:0;">ZimLearn HBC — MoPSE Scheme-Cum-Plan (A4)</h2>
+          <p style="margin:4px 0;">Grade ${STATE.grade} (${esc(g.milestone)}) • Term 1, 2027 • Teacher: ${esc(STATE.user.name)} • School: ${esc(STATE.user.school)}</p>
+        </div>
+        <div class="card">
+          <div class="card-header no-print">
+            <div>
+              <h2 class="card-title">Editable HBC Scheme-Cum-Plan — Grade ${STATE.grade}</h2>
+              <p class="card-sub">Changes auto-save to localStorage and sync across tabs. Print exports a clean A4 landscape sheet.</p>
+            </div>
+            <div class="inline-row">
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetSchemePlan()">Reset to Syllabus</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print A4 Scheme</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th style="width:110px;">Learning Area</th>
+                  <th>Topic / Content</th>
+                  <th>Expected Outcomes / Objectives</th>
+                  <th>Competencies &amp; Methods</th>
+                  <th>SOM / Media / Heritage Link</th>
+                  <th>Evaluation</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function updateSchemeCell(idx, field, val) {
+      if (!DB.schemePlans[STATE.grade]) DB.schemePlans[STATE.grade] = defaultSchemeRows(STATE.grade);
+      DB.schemePlans[STATE.grade][idx][field] = val;
+      saveDB();
+      toast('Scheme-Cum-Plan saved.', 'success');
+    }
+
+    function resetSchemePlan() {
+      DB.schemePlans[STATE.grade] = defaultSchemeRows(STATE.grade);
+      saveDB();
+      renderMain();
+      toast('Scheme reset to Grade ' + STATE.grade + ' syllabus defaults.');
+    }
+
+    /* ---- Teacher: Chapter 5 Assessment Model ---- */
+    function viewAssessment() {
+      const a = DB.assessments[STATE.grade] || (DB.assessments[STATE.grade] = defaultAssessment(STATE.grade));
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const res = computeCh5(a);
+      const band = zimsecBand(res.finalMark);
+
+      const sbpHtml = SBP_STAGES.map((st) => `
+        <div class="mb-2">
+          <div class="space-between small">
+            <strong>${esc(st.name)}</strong>
+            <span class="mono badge badge-green">${a.sbp[st.id]} / ${st.max}</span>
+          </div>
+          <input type="range" min="0" max="${st.max}" value="${a.sbp[st.id]}" style="width:100%;accent-color:#0F5132;"
+            oninput="updateSBP('${st.id}',this.value)" />
+          <div class="tiny muted">${esc(st.desc)}</div>
+        </div>`).join('');
+
+      const pillarsHtml = EXIT_PILLARS.map((p) => `
+        <div class="space-between mb-2">
+          <span class="small" style="font-weight:700;">${esc(p.label)}</span>
+          <select class="select" style="width:120px;padding:5px 8px;" onchange="updatePillar('${p.id}',this.value)">
+            ${[1,2,3,4,5].map((n) => `<option value="${n}" ${Number(a.pillars[p.id]) === n ? 'selected' : ''}>Level ${n}/5</option>`).join('')}
+          </select>
+        </div>`).join('');
+
+      const principlesHtml = TEN_PRINCIPLES.map((p, i) => `
+        <label class="inline-row small" style="padding:6px 0;border-bottom:1px solid var(--border);cursor:pointer;">
+          <input type="checkbox" ${a.principles[i] ? 'checked' : ''} onchange="togglePrinciple(${i},this.checked)" />
+          <span><strong>${i + 1}.</strong> ${esc(p)}</span>
+        </label>`).join('');
+
+      return `
+        <div class="grid grid-4 mb-3">
+          <div class="kpi">
+            <div class="kpi-label">Continuous (CA 20%)</div>
+            <div class="kpi-val">${res.ca20.toFixed(1)} / 20</div>
+            <div class="kpi-note">SBP Rubric: ${res.sbpTotal} / 50</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Summative (SA 80%)</div>
+            <div class="kpi-val">${res.sa80.toFixed(1)} / 80</div>
+            <div class="kpi-note">Weighted SA: ${res.saPct.toFixed(1)}%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Final HBC Mark</div>
+            <div class="kpi-val" style="color:var(--primary);">${res.finalMark.toFixed(1)}%</div>
+            <div class="kpi-note"><span class="badge ${band.badge}">${esc(band.label)}</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Active Learner</div>
+            <input class="input mt-1" value="${esc(a.learnerName)}" onchange="updateLearnerName(this.value)" />
+          </div>
+        </div>
+
+        <div class="alert alert-info mb-3">
+          <div><strong>Grade ${STATE.grade} SBP Prompt:</strong> ${esc(g.sbpPrompt)}</div>
+        </div>
+
+        <div class="grid grid-2 mb-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">CA 20% — 6-Stage SBP Rubric (50 Marks)</h2>
+                <p class="card-sub">Chapter 5 School-Based Project scoring converts live to 20%.</p>
+              </div>
+            </div>
+            ${sbpHtml}
+          </div>
+
+          <div class="grid" style="align-content:start;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">SA 80% — Paper 1 &amp; Paper 2 Split</h2>
+                  <p class="card-sub">Adjust weighting: Paper 1 (MCQ) ${a.saSplit}% / Paper 2 (Structured) ${100 - a.saSplit}%</p>
+                </div>
+              </div>
+              <div class="field">
+                <label>Paper 1 Weight in SA (${a.saSplit}%)</label>
+                <input type="range" min="20" max="60" step="5" value="${a.saSplit}" style="width:100%;accent-color:#D4A017;" onchange="updateSA('saSplit',this.value)" />
+              </div>
+              <div class="grid grid-2">
+                <div class="field">
+                  <label>Paper 1 MCQ Score (%)</label>
+                  <input type="number" min="0" max="100" class="input" value="${a.paper1}" onchange="updateSA('paper1',this.value)" />
+                </div>
+                <div class="field">
+                  <label>Paper 2 Structured Score (%)</label>
+                  <input type="number" min="0" max="100" class="input" value="${a.paper2}" onchange="updateSA('paper2',this.value)" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">5-Pillar Learner Exit Profiling</h2>
+                  <p class="card-sub">Tracks holistic Unhu/Ubuntu &amp; competencies.</p>
+                </div>
+              </div>
+              ${pillarsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">10 Principles of Assessment Checklist</h2>
+              <p class="card-sub">${a.principles.filter(Boolean).length} / 10 verified for Grade ${STATE.grade}</p>
+            </div>
+          </div>
+          <div class="grid grid-2">${principlesHtml}</div>
+        </div>`;
+    }
+
+    function updateSBP(id, val) {
+      DB.assessments[STATE.grade].sbp[id] = Number(val);
+      saveDB();
+      renderMain();
+    }
+    function updateSA(field, val) {
+      const clamped = field === 'saSplit' ? Math.max(20, Math.min(60, Number(val))) : Math.max(0, Math.min(100, Number(val)));
+      DB.assessments[STATE.grade][field] = clamped;
+      saveDB();
+      renderMain();
+    }
+    function updatePillar(id, val) {
+      DB.assessments[STATE.grade].pillars[id] = Number(val);
+      saveDB();
+      toast('Learner profile updated.');
+    }
+    function updateLearnerName(val) {
+      DB.assessments[STATE.grade].learnerName = val.trim() || 'Learner';
+      saveDB();
+    }
+    function togglePrinciple(idx, checked) {
+      DB.assessments[STATE.grade].principles[idx] = checked;
+      saveDB();
+      renderMain();
+    }
+
+    /* ---- Homework (Shared Teacher + Student views) ---- */
+    function viewHomework() {
+      const isTeacher = STATE.user.role === 'teacher';
+      const list = getFilteredHomework();
+      const cards = list.length === 0
+        ? `<div class="card muted">No homework assigned yet for Grade ${STATE.grade} / Class ${esc(STATE.user.classCode)}.</div>`
+        : list.map((hw) => {
+            const s = SUB_MAP[hw.subjectId] || SUBJECTS[0];
+            const subs = DB.submissions.filter((x) => x.hwId === hw.id);
+            const mySub = subs.find((x) => x.studentId === STATE.user.id || x.studentName === STATE.user.name);
+            let actionHtml = '';
+            if (isTeacher) {
+              const subList = subs.length === 0
+                ? `<div class="small muted mt-2">No student submissions yet. Open a Student tab to submit live!</div>`
+                : subs.map((sub, si) => `
+                  <div class="card mt-2" style="background:var(--surface-alt);padding:12px;">
+                    <div class="space-between">
+                      <strong>${esc(sub.studentName)}</strong>
+                      <span class="badge ${sub.score != null ? 'badge-green' : 'badge-gold'}">${sub.score != null ? `Graded: ${sub.score}/${hw.maxMarks}` : 'Awaiting Grade'}</span>
+                    </div>
+                    <div class="small mt-1">${esc(sub.answer)}</div>
+                    <div class="grid grid-2 mt-2" style="gap:8px;">
+                      <input type="number" min="0" max="${hw.maxMarks}" class="input" placeholder="Score / ${hw.maxMarks}" value="${sub.score != null ? sub.score : ''}" id="gr-sc-${hw.id}-${si}" />
+                      <input type="text" class="input" placeholder="Teacher feedback" value="${esc(sub.feedback || '')}" id="gr-fb-${hw.id}-${si}" />
+                    </div>
+                    <button type="button" class="btn btn-primary btn-xs mt-1" onclick="gradeSubmission('${hw.id}','${esc(sub.studentId)}','gr-sc-${hw.id}-${si}','gr-fb-${hw.id}-${si}')">Save Grade &amp; Sync</button>
+                  </div>`).join('');
+              actionHtml = `${subList}<div class="mt-2"><button type="button" class="btn btn-danger btn-xs" onclick="deleteHomework('${hw.id}')">Delete Assignment</button></div>`;
+            } else {
+              actionHtml = mySub
+                ? `<div class="alert alert-success mt-2"><div><strong>Submitted!</strong> ${mySub.score != null ? `<span class="badge badge-green">Score: ${mySub.score}/${hw.maxMarks}</span>` : '<span class="badge badge-gold">Pending Teacher Grade</span>'}<div class="small mt-1">${esc(mySub.answer)}</div>${mySub.feedback ? `<div class="small mt-1"><strong>Teacher feedback:</strong> ${esc(mySub.feedback)}</div>` : ''}</div></div>`
+                : `<div class="mt-2">
+                    <textarea id="sub-ans-${hw.id}" class="textarea" placeholder="Write your answer here..."></textarea>
+                    <button type="button" class="btn btn-primary btn-sm mt-1" onclick="submitHomework('${hw.id}')">Submit Homework</button>
+                  </div>`;
+            }
+
+            return `<div class="card mb-2">
+              <div class="space-between">
+                <div class="inline-row">
+                  <span class="badge ${s.badge}">${esc(s.short)}</span>
+                  <span class="badge badge-gray">Grade ${hw.grade}</span>
+                  <span class="badge badge-gold">Due ${esc(hw.dueDate)}</span>
+                </div>
+                <span class="small muted">${hw.maxMarks} marks • ${esc(hw.assignedBy)}</span>
+              </div>
+              <h3 style="margin:8px 0 4px;font-size:15.5px;">${esc(hw.title)}</h3>
+              <div class="tiny muted" style="font-weight:700;">Topic: ${esc(hw.topic)}</div>
+              <p class="small mt-1" style="margin-bottom:4px;">${esc(hw.instructions)}</p>
+              ${actionHtml}
+            </div>`;
+          }).join('');
+
+      const assignForm = isTeacher ? `
+        <div class="card mb-3">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Assign New Homework — Class ${esc(STATE.user.classCode)}</h2>
+              <p class="card-sub">Instantly appears in Student &amp; Parent tabs via localStorage cross-tab sync.</p>
+            </div>
+          </div>
+          <form onsubmit="createHomework(event)">
+            <div class="grid grid-3">
+              <div class="field"><label>Subject</label><select id="hw-sub" class="select">${SUBJECTS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+              <div class="field"><label>Due Date</label><input id="hw-due" type="date" class="input" required value="2027-02-26" /></div>
+              <div class="field"><label>Max Marks</label><input id="hw-max" type="number" class="input" min="1" max="100" required value="10" /></div>
+            </div>
+            <div class="grid grid-2">
+              <div class="field"><label>Title</label><input id="hw-title" class="input" required placeholder="e.g. Water Conservation Poster" /></div>
+              <div class="field"><label>Topic</label><input id="hw-topic" class="input" required placeholder="e.g. Clean Water & Filtration" /></div>
+            </div>
+            <div class="field"><label>Instructions</label><textarea id="hw-inst" class="textarea" required placeholder="Clear tasks and expected outputs for learners..."></textarea></div>
+            <button type="submit" class="btn btn-primary">Assign Homework to Class</button>
+          </form>
+        </div>` : '';
+
+      return `${assignForm}<h2 style="font-size:16px;margin:0 0 10px;">${isTeacher ? 'Active Class Assignments' : 'My Homework Inbox'}</h2>${cards}`;
+    }
+
+    function createHomework(e) {
+      e.preventDefault();
+      DB.homework.unshift({
+        id: 'hw_' + Date.now(),
+        classCode: STATE.user.classCode,
+        grade: STATE.grade,
+        subjectId: document.getElementById('hw-sub').value,
+        dueDate: document.getElementById('hw-due').value,
+        maxMarks: Number(document.getElementById('hw-max').value) || 10,
+        title: document.getElementById('hw-title').value.trim(),
+        topic: document.getElementById('hw-topic').value.trim(),
+        instructions: document.getElementById('hw-inst').value.trim(),
+        assignedBy: STATE.user.name,
+        createdAt: new Date().toISOString()
+      });
+      saveDB();
+      renderMain();
+      toast('Homework assigned & synced across tabs!', 'success');
+    }
+
+    function deleteHomework(id) {
+      DB.homework = DB.homework.filter((h) => h.id !== id);
+      DB.submissions = DB.submissions.filter((s) => s.hwId !== id);
+      saveDB();
+      renderMain();
+      toast('Homework deleted.');
+    }
+
+    function submitHomework(hwId) {
+      const box = document.getElementById('sub-ans-' + hwId);
+      const ans = box ? box.value.trim() : '';
+      if (!ans) return toast('Please write your answer before submitting.', 'error');
+      DB.submissions.push({
+        hwId,
+        studentId: STATE.user.id,
+        studentName: STATE.user.name,
+        answer: ans,
+        submittedAt: new Date().toISOString(),
+        score: null,
+        feedback: ''
+      });
+      saveDB();
+      renderMain();
+      toast('Homework submitted to your teacher!', 'success');
+    }
+
+    function gradeSubmission(hwId, studentId, scoreId, fbId) {
+      const sub = DB.submissions.find((s) => s.hwId === hwId && s.studentId === studentId);
+      if (!sub) return;
+      const scVal = document.getElementById(scoreId).value;
+      sub.score = scVal === '' ? null : Number(scVal);
+      sub.feedback = document.getElementById(fbId).value.trim();
+      saveDB();
+      renderMain();
+      toast('Grade saved & synced to Student/Parent view!', 'success');
+    }
+
+    /* ---- Student / Parent: Daily Schedule ---- */
+    function viewDailySchedule(mode) {
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const lp = LANG_PACKS[STATE.lang];
+      const isHol = STATE.weekMode === 7 && STATE.activeDay === 'Mon';
+      const periods = TIMETABLE_GRID[STATE.activeDay] || [];
+
+      const dayBtns = DAYS.map((d) =>
+        `<button type="button" class="btn btn-sm ${STATE.activeDay === d ? 'btn-primary' : 'btn-outline'}" onclick="STATE.activeDay='${d}';renderMain();">${d}</button>`
+      ).join('');
+
+      const listHtml = isHol
+        ? `<div class="alert alert-warn"><div><strong>Public Holiday — No Classes Today!</strong><br/>${esc(lp.holidayMsg)}</div></div>`
+        : periods.map((sid, idx) => {
+            const s = SUB_MAP[sid];
+            const t = g.topics[sid];
+            const slot = PERIOD_SLOTS.find((p) => p.idx === idx);
+            return `<div class="card mb-2" style="border-left:4px solid var(--primary);padding:13px 15px;">
+              <div class="space-between">
+                <div class="inline-row">
+                  <span class="badge ${s.badge}">${esc(s.short)}</span>
+                  <span class="tiny muted mono">${esc(slot ? slot.time : '')} • 30 min</span>
+                </div>
+                <span class="tiny muted">${esc(lp.vocab[sid])}</span>
+              </div>
+              <div style="font-weight:800;font-size:14.5px;margin-top:5px;">${esc(t.topic)}</div>
+              <div class="small muted mt-1"><strong>Expected Result:</strong> ${esc(t.outcome)}</div>
+              ${mode === 'student' ? `<div class="mt-2"><button type="button" class="btn btn-outline btn-xs" onclick="STATE.studySubject='${sid}';setActiveTab('study')">Open Study Notes &amp; Quiz</button></div>` : ''}
+            </div>`;
+          }).join('');
+
+      return `
+        <div class="card mb-3">
+          <div class="space-between">
+            <div>
+              <h2 class="card-title">${lp.greeting} Grade ${STATE.grade} — ${DAY_LABELS[STATE.activeDay]} Schedule</h2>
+              <p class="card-sub">${esc(g.weeklyTheme)} • ${STATE.weekMode === 7 ? 'Week 7 (Holiday Week)' : 'Week 6 (Full Week)'}</p>
+            </div>
+            <div class="inline-row">
+              <button type="button" class="btn btn-xs ${STATE.weekMode === 6 ? 'btn-primary' : 'btn-outline'}" onclick="setWeekMode(6)">Week 6</button>
+              <button type="button" class="btn btn-xs ${STATE.weekMode === 7 ? 'btn-danger' : 'btn-outline'}" onclick="setWeekMode(7)">Week 7 (22 Feb)</button>
+            </div>
+          </div>
+          <div class="inline-row mt-2">${dayBtns}</div>
+        </div>
+        ${listHtml}`;
+    }
+
+    /* ---- Student: Study Hub (Notes, Sample Qs, 3D Cue Cards, Quiz) ---- */
+    function viewStudyHub() {
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const lp = LANG_PACKS[STATE.lang];
+      const subFilter = STATE.studySubject;
+      const bySub = (arr) => subFilter === 'all' ? arr : arr.filter((x) => x.sub === subFilter);
+
+      let body = '';
+      if (STATE.studyTab === 'notes') {
+        const notes = bySub(g.notes);
+        body = (notes.length ? notes : g.notes).map((n) => {
+          const s = SUB_MAP[n.sub];
+          return `<div class="card mb-2">
+            <span class="badge ${s.badge}">${esc(s.name)} • ${esc(lp.vocab[n.sub])}</span>
+            <h3 style="margin:8px 0 5px;font-size:16px;">${esc(n.title)}</h3>
+            <p style="margin:0;color:var(--text);">${esc(n.body)}</p>
+          </div>`;
+        }).join('') + `
+          <div class="card mt-3">
+            <h3 class="card-title mb-2">Bilingual Key Terms (${esc(STATE.lang)} ↔ English)</h3>
+            <div class="grid grid-3">
+              ${lp.words.map((w) => `<div style="padding:9px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);"><strong>${esc(w.term)}</strong><div class="small muted">${esc(w.eng)}</div></div>`).join('')}
+            </div>
+          </div>`;
+      } else if (STATE.studyTab === 'questions') {
+        const qs = bySub(g.sampleQs);
+        body = (qs.length ? qs : g.sampleQs).map((q, i) => {
+          const s = SUB_MAP[q.sub];
+          return `<div class="card mb-2">
+            <div class="space-between">
+              <span class="badge ${s.badge}">${esc(s.short)}</span>
+              <span class="badge badge-gold">ZIMSEC Style • ${q.marks} marks</span>
+            </div>
+            <p style="font-weight:700;margin:9px 0;">Q${i + 1}. ${esc(q.q)}</p>
+            <button type="button" class="btn btn-outline btn-xs" onclick="document.getElementById('ms-${i}').classList.toggle('hidden')">Show / Hide Marking Scheme</button>
+            <div id="ms-${i}" class="hidden alert alert-success mt-2"><div><strong>Marking Scheme:</strong> ${esc(q.ans)}</div></div>
+          </div>`;
+        }).join('');
+      } else if (STATE.studyTab === 'cards') {
+        const deck = bySub(g.cueCards).length ? bySub(g.cueCards) : g.cueCards;
+        const idx = STATE.cueIndex % deck.length;
+        const card = deck[idx];
+        const s = SUB_MAP[card.sub];
+        const cardKey = `g${STATE.grade}_${idx}_${card.q.slice(0, 12)}`;
+        const mastered = !!DB.masteredCards[cardKey];
+        body = `
+          <div class="cue-stage">
+            <div class="cue-card ${STATE.cueFlipped ? 'flipped' : ''}" onclick="STATE.cueFlipped=!STATE.cueFlipped;renderMain();">
+              <div class="cue-face cue-front">
+                <div class="space-between">
+                  <span class="badge badge-gold">${esc(s.short)} • Card ${idx + 1}/${deck.length}</span>
+                  ${mastered ? '<span class="badge badge-green">Mastered</span>' : '<span class="tiny">Tap to flip</span>'}
+                </div>
+                <div class="cue-q">${esc(card.q)}</div>
+                <div class="tiny" style="text-align:center;opacity:0.85;">Click card to reveal answer</div>
+              </div>
+              <div class="cue-face cue-back">
+                <div class="space-between">
+                  <span class="badge badge-green">Answer</span>
+                  <span class="tiny muted">Grade ${STATE.grade}</span>
+                </div>
+                <div class="cue-a">${esc(card.a)}</div>
+                <div class="tiny muted" style="text-align:center;">Click card to flip back</div>
+              </div>
+            </div>
+            <div class="space-between mt-3">
+              <button type="button" class="btn btn-outline btn-sm" onclick="STATE.cueIndex=(STATE.cueIndex-1+${deck.length})%${deck.length};STATE.cueFlipped=false;renderMain();">← Prev</button>
+              <button type="button" class="btn ${mastered ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="toggleMasteredCard('${esc(cardKey)}')">${mastered ? 'Unmark Mastered' : '✓ Mark Mastered'}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="STATE.cueIndex=(STATE.cueIndex+1)%${deck.length};STATE.cueFlipped=false;renderMain();">Next →</button>
+            </div>
+          </div>`;
+      } else {
+        const quiz = bySub(g.quiz).length ? bySub(g.quiz) : g.quiz;
+        let correctCount = 0;
+        let answeredCount = 0;
+        const items = quiz.map((q, qi) => {
+          const picked = STATE.quizAnswers[qi];
+          if (picked !== undefined) { answeredCount++; if (picked === q.ans) correctCount++; }
+          const s = SUB_MAP[q.sub];
+          return `<div class="card mb-2">
+            <span class="badge ${s.badge}">${esc(s.short)}</span>
+            <p style="font-weight:700;margin:8px 0;">${qi + 1}. ${esc(q.q)}</p>
+            ${q.opts.map((opt, oi) => {
+              let cls = 'quiz-opt';
+              if (picked !== undefined) {
+                if (oi === q.ans) cls += ' correct';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="answerQuiz(${qi},${oi},${q.ans},${quiz.length})">${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+            }).join('')}
+            ${picked !== undefined ? `<div class="small muted mt-1"><strong>Explanation:</strong> ${esc(q.exp)}</div>` : ''}
+          </div>`;
+        }).join('');
+        body = `<div class="alert alert-info mb-2">
+          <div class="space-between" style="width:100%;">
+            <span><strong>Quiz Score:</strong> ${correctCount} / ${quiz.length} (${answeredCount} answered)</span>
+            <button type="button" class="btn btn-outline btn-xs" onclick="STATE.quizAnswers={};renderMain();">Retry Quiz</button>
+          </div>
+        </div>${items}`;
+      }
+
+      return `
+        <div class="card mb-3">
+          <div class="space-between">
+            <div>
+              <h2 class="card-title">Grade ${STATE.grade} Study Hub</h2>
+              <p class="card-sub">${esc(g.weeklyTheme)} • Bilingual ${esc(STATE.lang)} support</p>
+            </div>
+            <select class="select" style="width:190px;" onchange="STATE.studySubject=this.value;STATE.cueIndex=0;STATE.cueFlipped=false;STATE.quizAnswers={};renderMain();">
+              <option value="all" ${subFilter === 'all' ? 'selected' : ''}>All Subjects</option>
+              ${SUBJECTS.map((s) => `<option value="${s.id}" ${subFilter === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="inline-row mt-2">
+            ${[['notes','Notes'], ['questions','ZIMSEC Sample Qs'], ['cards','3D Cue Cards'], ['quiz','Instant Quiz']].map(([id, lbl]) =>
+              `<button type="button" class="btn btn-sm ${STATE.studyTab === id ? 'btn-primary' : 'btn-outline'}" onclick="STATE.studyTab='${id}';STATE.cueFlipped=false;renderMain();">${lbl}</button>`
+            ).join('')}
+          </div>
+        </div>
+        ${body}`;
+    }
+
+    function toggleMasteredCard(key) {
+      DB.masteredCards[key] = !DB.masteredCards[key];
+      saveDB();
+      renderMain();
+    }
+
+    function answerQuiz(qi, oi, ans, total) {
+      STATE.quizAnswers[qi] = oi;
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const answered = Object.keys(STATE.quizAnswers).length;
+      if (answered >= total) {
+        const right = Object.entries(STATE.quizAnswers).filter(([k, v]) => g.quiz[k] && g.quiz[k].ans === v).length;
+        DB.quizProgress[`${STATE.user.id}_g${STATE.grade}`] = { right, total, at: new Date().toISOString() };
+        saveDB();
+      }
+      renderMain();
+    }
+
+    /* ---- Parent Portal ---- */
+    function viewParentProgress() {
+      const a = DB.assessments[STATE.grade] || defaultAssessment(STATE.grade);
+      const res = computeCh5(a);
+      const band = zimsecBand(res.finalMark);
+      const hws = getFilteredHomework();
+      const graded = DB.submissions.filter((s) => hws.some((h) => h.id === s.hwId));
+      const qp = Object.values(DB.quizProgress).slice(-1)[0];
+
+      return `
+        <div class="grid grid-3 mb-3">
+          <div class="kpi">
+            <div class="kpi-label">Latest Final Mark (Ch. 5)</div>
+            <div class="kpi-val">${res.finalMark.toFixed(1)}%</div>
+            <div class="kpi-note"><span class="badge ${band.badge}">${esc(band.label)}</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Homework Submissions</div>
+            <div class="kpi-val">${graded.length} / ${hws.length}</div>
+            <div class="kpi-note">Class <span class="mono">${esc(STATE.user.classCode)}</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Quiz Mastery</div>
+            <div class="kpi-val">${qp ? `${qp.right}/${qp.total}` : 'Ready'}</div>
+            <div class="kpi-note">${Object.values(DB.masteredCards).filter(Boolean).length} cue cards mastered</div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <h2 class="card-title mb-2">5-Pillar Learner Exit Profile</h2>
+          ${EXIT_PILLARS.map((p) => {
+            const lvl = Number(a.pillars[p.id] || 3);
+            return `<div class="mb-2"><div class="space-between small"><strong>${esc(p.label)}</strong><span class="mono">${lvl}/5</span></div><div class="prog-track mt-1"><div class="prog-fill" style="width:${lvl * 20}%"></div></div></div>`;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          <h2 class="card-title mb-2">Homework &amp; Teacher Feedback</h2>
+          ${hws.map((hw) => {
+            const sub = DB.submissions.find((s) => s.hwId === hw.id);
+            return `<div style="padding:11px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+              <div class="space-between"><strong>${esc(hw.title)}</strong><span class="badge ${sub ? (sub.score != null ? 'badge-green' : 'badge-gold') : 'badge-red'}">${sub ? (sub.score != null ? `${sub.score}/${hw.maxMarks}` : 'Submitted') : 'Pending'}</span></div>
+              <div class="tiny muted">Due ${esc(hw.dueDate)} • Topic: ${esc(hw.topic)}</div>
+              ${sub && sub.feedback ? `<div class="small mt-1"><strong>Teacher note:</strong> ${esc(sub.feedback)}</div>` : ''}
+            </div>`;
+          }).join('') || '<p class="muted small">No homework recorded yet.</p>'}
+        </div>`;
+    }
+
+    function viewParentSupport() {
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const lp = LANG_PACKS[STATE.lang];
+      return `
+        <div class="card mb-3">
+          <h2 class="card-title">Home Support Tips — Grade ${STATE.grade} (${esc(g.milestone)})</h2>
+          <p class="card-sub">${lp.encourage} — Weekly Theme: ${esc(g.weeklyTheme)}</p>
+          <ul style="padding-left:18px;margin-top:12px;">
+            <li class="mb-1">Read 15 minutes aloud together every evening in English and <strong>${esc(STATE.lang)}</strong>.</li>
+            <li class="mb-1">Practise this week’s practical link at home: <em>${esc(g.topics.sci.practical)}</em></li>
+            <li class="mb-1">Review ZIMSEC Sample Questions in the Study Hub and encourage explaining answers aloud.</li>
+            <li class="mb-1">Note the <strong>Mon 22 February 2027</strong> National Youth Day holiday — great time for SBP research!</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="card-title mb-2">Useful ${esc(STATE.lang)} Words This Week</h2>
+          <div class="grid grid-3">${lp.words.map((w) => `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><strong>${esc(w.term)}</strong><div class="small muted">${esc(w.eng)}</div></div>`).join('')}</div>
+        </div>`;
+    }
+
+    /* ---- AI Chat (Offline Smart Engine + Optional Gemini API Key) ---- */
+    function viewAIChat() {
+      const isTeacher = STATE.user.role === 'teacher';
+      const msgs = isTeacher ? STATE.chatTeacher : STATE.chatStudent;
+      const prompts = isTeacher
+        ? [
+            `Create a 30-min Grade ${STATE.grade} Science & Tech lesson plan`,
+            `Suggest a low-cost practical activity for Grade ${STATE.grade}`,
+            `Explain the SBP 50-mark rubric`,
+            `Give bilingual ${STATE.lang} classroom phrases`
+          ]
+        : [
+            `Explain today's Science topic simply`,
+            `Give me 2 Grade ${STATE.grade} Maths practice questions`,
+            `Translate key terms to ${STATE.lang}`,
+            `How do I get full marks in SBP?`
+          ];
+
+      return `
+        <div class="card mb-2" style="padding:13px 16px;">
+          <div class="space-between">
+            <div>
+              <h2 class="card-title">${isTeacher ? 'AI Lesson Co-Pilot' : 'AI Study Tutor'} — Grade ${STATE.grade}</h2>
+              <p class="card-sub">${DB.geminiApiKey ? 'Live Gemini API connected (local key set in Settings).' : 'Running offline MoPSE HBC helper (add an optional Gemini API key in Settings for cloud responses).'}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openSettingsModal()">API Settings</button>
+          </div>
+        </div>
+        <div class="chat-box">
+          <div class="chat-messages" id="chat-messages">
+            ${msgs.map((m) => `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">${esc(m.text)}</div>`).join('')}
+          </div>
+          <div class="chat-prompts">
+            ${prompts.map((p) => `<button type="button" class="btn btn-outline btn-xs" onclick="sendQuickPrompt('${esc(p)}')">${esc(p)}</button>`).join('')}
+          </div>
+          <form class="chat-input-row" onsubmit="handleChatSend(event)">
+            <input id="chat-input" class="input" placeholder="Ask about lesson plans, notes, practicals, or ZIMSEC questions..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>`;
+    }
+
+    function sendQuickPrompt(text) {
+      submitChatMessage(text);
+    }
+
+    function handleChatSend(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      submitChatMessage(txt);
+    }
+
+    function offlineAIReply(prompt) {
+      const p = prompt.toLowerCase();
+      const g = GRADE_SYLLABUS[STATE.grade];
+      const lp = LANG_PACKS[STATE.lang];
+      if (p.includes('lesson plan')) {
+        return `Grade ${STATE.grade} Lesson Plan (30 min • MoPSE HBC):\n\n1. Warm-up (4 min): ${lp.greeting} Revise previous lesson & state today's expected outcome.\n2. Core Teaching (10 min): Introduce "${g.topics.sci.topic}" using local Zimbabwean examples.\n3. Practical / Group Task (11 min): ${g.topics.sci.practical}\n4. Conclusion & CA Check (5 min): Exit question + record learners needing support.\n\nExpected Outcome: ${g.topics.sci.outcome}`;
+      }
+      if (p.includes('practical')) {
+        return `Low-Cost Grade ${STATE.grade} Practical Idea:\n• Science & Tech: ${g.topics.sci.practical}\n• Maths: ${g.topics.mat.practical}\n• Social Science: ${g.topics.soc.practical}\n\nTip: Use recycled bottles, bottle tops, and school garden soil so every learner participates.`;
+      }
+      if (p.includes('sbp') || p.includes('rubric')) {
+        return `Chapter 5 SBP 50-Mark Rubric (counts 20% of final mark):\n1. Problem Identification (5m)\n2. Investigation of Related Ideas (10m)\n3. Generation of Possible Solutions (10m)\n4. Development of Chosen Idea (10m)\n5. Testing & Evaluation (10m)\n6. Presentation (5m)\n\nGrade ${STATE.grade} Prompt: ${g.sbpPrompt}`;
+      }
+      if (p.includes('translate') || p.includes('shona') || p.includes('ndebele') || p.includes('bilingual')) {
+        return `${STATE.lang} Vocabulary Pack:\n` + lp.words.map((w) => `• ${w.term} = ${w.eng}`).join('\n') + `\n\nClassroom encouragement: "${lp.encourage}"`;
+      }
+      if (p.includes('math') || p.includes('practice') || p.includes('question')) {
+        return `Grade ${STATE.grade} Sample Questions:\n\n` + g.sampleQs.map((q, i) => `Q${i + 1} (${q.marks}m): ${q.q}\nAnswer: ${q.ans}`).join('\n\n');
+      }
+      return `Grade ${STATE.grade} (${g.milestone}) Quick Help:\n• Theme: ${g.weeklyTheme}\n• Key Note: ${g.notes[0].title} — ${g.notes[0].body}\n\nTip: Try asking for a "lesson plan", "practical activity", "SBP rubric", "practice questions", or "${STATE.lang} vocabulary"!`;
+    }
+
+    async function submitChatMessage(text) {
+      const bucket = STATE.user.role === 'teacher' ? STATE.chatTeacher : STATE.chatStudent;
+      bucket.push({ role: 'user', text });
+      renderMain();
+
+      let reply = null;
+      if (DB.geminiApiKey) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(DB.geminiApiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `You are ZimLearn HBC assistant for Zimbabwe MoPSE Grades 3-7 (Grade ${STATE.grade}, ${STATE.lang}, Role: ${STATE.user.role}). Keep answers practical, clear, and concise. User asks: ${text}` }] }]
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+          }
+        } catch (_) { /* fallback offline */ }
+      }
+
+      bucket.push({ role: 'ai', text: reply || offlineAIReply(text) });
+      renderMain();
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    /* ---- 2027 Zimbabwe School Calendar ---- */
+    function viewCalendar() {
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2027 Zimbabwe School Calendar — Term 1</h2>
+              <p class="card-sub">MoPSE HBC Junior School (37.0h full week). Notice Mon 22 Feb 2027 observed National Youth Day holiday.</p>
+            </div>
+            <div class="inline-row">
+              <span class="badge badge-green">Full Week: 37.0h</span>
+              <span class="badge badge-red">Youth Day: Mon 22 Feb 2027</span>
+            </div>
+          </div>
+          <div class="grid" style="gap:9px;">
+            ${TERM1_2027.map((w) => `
+              <div class="cal-week ${w.isHoliday ? 'holiday' : (w.wk === STATE.weekMode ? 'active-wk' : '')}">
+                <div>
+                  <strong>Week ${w.wk}</strong> • <span class="mono small">${esc(w.dates)}</span>
+                  <div class="small muted mt-1">${esc(w.note)}</div>
+                </div>
+                <div class="inline-row">
+                  <span class="badge ${w.isHoliday ? 'badge-red' : 'badge-green'}">${esc(w.status)}</span>
+                  <span class="badge badge-gray">${w.netHours.toFixed(1)}h</span>
+                  ${(w.wk === 6 || w.wk === 7) ? `<button type="button" class="btn btn-outline btn-xs" onclick="setWeekMode(${w.wk});setActiveTab('${STATE.user.role === 'teacher' ? 'timetable' : (STATE.user.role === 'student' ? 'today' : 'child')}')">Inspect</button>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    /* ---- Settings & Backup Modal ---- */
+    function openSettingsModal() {
+      const u = STATE.user;
+      openModal('Account & App Settings', `
+        <div class="field"><label>Full Name</label><input id="set-name" class="input" value="${esc(u.name)}" /></div>
+        <div class="grid grid-2">
+          <div class="field"><label>School</label><input id="set-school" class="input" value="${esc(u.school)}" /></div>
+          <div class="field"><label>Class Join Code</label><input class="input mono" value="${esc(u.classCode)}" readonly /></div>
+        </div>
+        <div class="field">
+          <label>Optional Gemini API Key (for live AI replies)</label>
+          <input id="set-gemini" type="password" class="input" placeholder="Leave blank to use 100% offline AI helper" value="${esc(DB.geminiApiKey || '')}" />
+        </div>
+        <div class="inline-row mb-3">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveSettings()">Save Settings</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyClassCode()">Copy Class Code</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">Export Backup</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+        <div class="space-between">
+          <button type="button" class="btn btn-danger btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
+        </div>
+      `);
+    }
+
+    function saveSettings() {
+      STATE.user.name = document.getElementById('set-name').value.trim() || STATE.user.name;
+      STATE.user.school = document.getElementById('set-school').value.trim() || STATE.user.school;
+      DB.geminiApiKey = document.getElementById('set-gemini').value.trim();
+      saveDB();
+      syncHeader();
+      closeModal();
+      toast('Settings saved locally.', 'success');
+    }
+
+    function copyClassCode() {
+      const code = STATE.user.classCode;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => toast('Copied Class Code: ' + code, 'success')).catch(() => toast('Class Code: ' + code));
+      } else {
+        toast('Class Code: ' + code);
+      }
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zimlearn-hbc-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Backup JSON exported!', 'success');
+    }
+
+    async function resetDemoData() {
+      DB = await buildSeedDB();
+      saveDB();
+      clearSession();
+      closeModal();
+      document.getElementById('app-outer').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      toast('Demo data reset to defaults.', 'success');
+    }
+
+    /* =====================================================================
+       8. BOOTSTRAP, CROSS-TAB SYNC & SAFE PWA REGISTRATION
+       ===================================================================== */
+    async function init() {
+      document.getElementById('su-province').innerHTML = PROVINCES.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      document.getElementById('su-language').innerHTML = ART6_LANGUAGES.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+
+      DB = loadDBFromStorage();
+      if (!DB || !Array.isArray(DB.users) || DB.users.length === 0) {
+        DB = await buildSeedDB();
+        saveDB();
+      }
+
+      const uid = getSessionUserId();
+      const activeUser = uid ? DB.users.find((u) => u.id === uid) : null;
+      if (activeUser) {
+        enterApp(activeUser);
+      } else {
+        document.getElementById('auth-view').classList.remove('hidden');
+      }
+
+      // Live cross-tab sync between Teacher, Student & Parent tabs
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === STORAGE_KEY && ev.newValue) {
+          try {
+            DB = JSON.parse(ev.newValue);
+            if (STATE.user) {
+              const updated = DB.users.find((u) => u.id === STATE.user.id);
+              if (updated) STATE.user = updated;
+              renderMain();
+              toast('Synced live update from another tab.');
+            }
+          } catch (_) { /* ignore malformed */ }
+        }
+      });
+
+      // Safe Service Worker registration (only on http/https so file:// never logs errors)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => { /* ignore in dev */ });
+      }
+    }
+
+    // Export handlers explicitly to window for clarity/static verification
+    Object.assign(window, {
+      switchAuthTab, selectSignupRole, updatePwStrength, quickFillDemo,
+      handleSignIn, handleSignUp, handleResetPassword, signOut,
+      changeGrade, changeLang, setWeekMode, toggleMobileFrame, setActiveTab,
+      openLessonModal, closeModal, updateSchemeCell, resetSchemePlan,
+      updateSBP, updateSA, updatePillar, updateLearnerName, togglePrinciple,
+      createHomework, deleteHomework, submitHomework, gradeSubmission,
+      toggleMasteredCard, answerQuiz, sendQuickPrompt, handleChatSend,
+      openSettingsModal, saveSettings, copyClassCode, exportBackupJSON, resetDemoData
+    });
+
+    init();
+  </script>
+</body>
+</html>

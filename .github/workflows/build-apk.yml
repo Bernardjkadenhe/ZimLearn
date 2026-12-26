@@ -40,6 +40,12 @@ jobs:
           cp /tmp/main.dart.bak lib/main.dart
           cp /tmp/pubspec.yaml.bak pubspec.yaml
           cp /tmp/analysis_options.yaml.bak analysis_options.yaml
+          # Work around upstream AGP/Kotlin lint crash in :webview_flutter_android:lintVitalAnalyzeRelease
+          if [ -f android/build.gradle.kts ]; then
+            printf '\nsubprojects {\n    tasks.matching { it.name.contains("lintVital") }.configureEach {\n        enabled = false\n    }\n}\n' >> android/build.gradle.kts
+          elif [ -f android/build.gradle ]; then
+            printf '\nsubprojects {\n    tasks.matching { it.name.contains("lintVital") }.configureEach {\n        enabled = false\n    }\n}\n' >> android/build.gradle
+          fi
           flutter pub get
 
       - name: Build release APK
